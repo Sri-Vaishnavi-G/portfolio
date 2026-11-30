@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gottumukkala Sri Vaishnavi — ECE Portfolio</title>
+  <meta name="description" content="Digital portfolio of Gottumukkala Sri Vaishnavi — Electronics & Communication Engineering undergraduate focused on circuit design, embedded firmware, IoT telemetry, and real-time signal processing." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#FAF9F6',
+            ink: '#181C24',
+            muted: '#555E6D',
+            borderLight: '#ECEAE4',
+            darkCanvas: '#0D1117',
+            darkCard: '#161B22',
+            darkBorder: '#262C36',
+            pastel: {
+              lavenderBg: '#F3EEFF',
+              lavenderAccent: '#7C3AED',
+              mintBg: '#ECFDF5',
+              mintAccent: '#0D9488',
+              skyBg: '#EFF6FF',
+              skyAccent: '#0284C7',
+              peachBg: '#FFF7ED',
+              peachAccent: '#D97706',
+              roseBg: '#FFF1F2',
+              roseAccent: '#E11D48',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Editorial Canvas & Subtle Engineering Dot-Grid */
+    body {
+      background-color: #FAF9F6;
+      color: #181C24;
+      background-image: radial-gradient(rgba(24, 28, 36, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    html.dark body {
+      background-color: #0D1117;
+      color: #E6EDF3;
+      background-image: radial-gradient(rgba(230, 237, 243, 0.06) 1px, transparent 1px);
+    }
+
+    /* Widescreen Container */
+    .widescreen-wrap {
+      width: 92vw;
+      max-width: 1380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Floating Pastel Glass Pill Navbar */
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid #ECEAE4;
+      box-shadow: 0 10px 30px -12px rgba(24, 28, 36, 0.08);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html.dark .nav-pill {
+      background: rgba(22, 27, 34, 0.85);
+      border-color: #262C36;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-link {
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-link.active {
+      background-color: #F3EEFF;
+      color: #7C3AED;
+      font-weight: 600;
+    }
+
+    html.dark .nav-link.active {
+      background-color: rgba(124, 58, 237, 0.2);
+      color: #C4B5FD;
+    }
+
+    /* Card Elevation & Hover */
+    .editorial-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.3s ease;
+    }
+
+    .editorial-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -18px rgba(24, 28, 36, 0.12);
+    }
+
+    html.dark .editorial-card:hover {
+      box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.6);
+    }
+
+    /* GitHub-Style Code Pills */
+    .code-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      line-height: 1.25;
+      padding: 0.28rem 0.62rem;
+      border-radius: 0.5rem;
+      background-color: #F6F5F1;
+      border: 1px solid #E6E3DC;
+      color: #24292F;
+      display: inline-block;
+      white-space: nowrap;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    html.dark .code-pill {
+      background-color: #21262D;
+      border-color: #30363D;
+      color: #E6EDF3;
+    }
+
+    /* Gentle Fade-Up Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Refined Engineering Micro-Animations */
+    @keyframes waveShift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-80px); }
+    }
+
+    @keyframes traceFlow {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes radarRipple {
+      0% { transform: scale(0.45); opacity: 0.85; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes curveSweep {
+      0% { stroke-dashoffset: 180; }
+      65%, 100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes gantrySlide {
+      0% { transform: translate(0px, 0px); }
+      33% { transform: translate(42px, -10px); }
+      66% { transform: translate(84px, 6px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    .anim-wave {
+      animation: waveShift 3.2s linear infinite;
+    }
+
+    .anim-wave-slow {
+      animation: waveShift 4.8s linear infinite;
+    }
+
+    .anim-trace {
+      stroke-dasharray: 6 6;
+      animation: traceFlow 1.5s linear infinite;
+    }
+
+    .anim-ripple-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .anim-ripple-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+    }
+
+    .anim-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodePulse 2.4s ease-in-out infinite;
+    }
+
+    .anim-float {
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+
+    .anim-curve {
+      stroke-dasharray: 180;
+      animation: curveSweep 4.2s ease-in-out infinite;
+    }
+
+    .anim-gantry {
+      animation: gantrySlide 5.5s ease-in-out infinite;
+    }
+
+    /* Toast Transition */
+    #copy-toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-pastel-lavenderBg selection:text-pastel-lavenderAccent dark:selection:bg-purple-900/50 dark:selection:text-purple-200">
+
+  <!-- =========================================================
+       1. MINIMAL TOP NAVBAR (CENTERED FLOATING GLASS PILL ONLY)
+       ========================================================= -->
+  <header class="fixed top-4 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none">
+    <nav aria-label="Primary Navigation" class="nav-pill pointer-events-auto rounded-full px-2 py-1.5 flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto">
+      <a href="#work" data-section="work" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Work</a>
+      <a href="#tech-stack" data-section="tech-stack" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Tech Stack</a>
+      <a href="#credentials" data-section="credentials" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Credentials</a>
+      <a href="#education" data-section="education" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Education</a>
+      <a href="#contact" data-section="contact" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Contact</a>
+
+      <!-- Divider -->
+      <span class="h-4 w-px bg-borderLight dark:bg-darkBorder mx-1 shrink-0" aria-hidden="true"></span>
+
+      <!-- Quiet Light/Dark Theme Toggle -->
+      <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Theme" title="Toggle theme" class="w-8 h-8 rounded-full flex items-center justify-center text-muted dark:text-slate-300 hover:bg-pastel-lavenderBg dark:hover:bg-slate-800 hover:text-pastel-lavenderAccent dark:hover:text-amber-300 transition-colors shrink-0">
+        <!-- Moon Icon (shown in Light mode) -->
+        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+        <!-- Sun Icon (shown in Dark mode) -->
+        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="pt-28 sm:pt-32 pb-12">
+
+    <!-- =========================================================
+         2. HERO SECTION (CLEAN 2-COLUMN WIDESCREEN EDITORIAL)
+         ========================================================= -->
+    <section id="hero" class="widescreen-wrap py-6 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-5 reveal visible">
+          <div>
+            <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight text-ink dark:text-white">
+              Gottumukkala Sri Vaishnavi
+            </h1>
+            <p class="mt-3 text-sm sm:text-base font-medium text-muted dark:text-slate-400 tracking-wide">
+              Electronics &amp; Communication Engineering &nbsp;&middot;&nbsp; Hyderabad, India
+            </p>
+            <!-- Thin 2px Multi-Color Pastel Gradient Divider -->
+            <div class="mt-5 h-[2px] w-full rounded-full" style="background: linear-gradient(90deg, #0D9488 0%, #0284C7 50%, #7C3AED 100%);"></div>
+          </div>
+
+          <p class="text-base sm:text-[1.06rem] leading-relaxed text-muted dark:text-slate-300 max-w-2xl">
+            B.Tech ECE undergraduate at Anurag University with a Diploma in ECE (SBTET Telangana) and industrial training at the Central Institute of Tool Design (CITD), Ministry of MSME. Focused on circuit design, embedded firmware, IoT telemetry, and real-time signal processing prototypes.
+          </p>
+        </div>
+
+        <!-- Right Column: Bespoke Canva-Pastel Animated SVG Oscilloscope & PCB Card -->
+        <div class="lg:col-span-5 reveal visible">
+          <div class="rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder p-4 sm:p-5 shadow-sm">
+            <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Animated pastel oscilloscope waveform and PCB circuit trace illustration">
+              <defs>
+                <linearGradient id="pastelBackdrop" x1="0" y1="0" x2="460" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F3EEFF" stop-opacity="0.72" />
+                  <stop offset="50%" stop-color="#EFF6FF" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#ECFDF5" stop-opacity="0.78" />
+                </linearGradient>
+                <clipPath id="waveClip">
+                  <rect x="34" y="52" width="268" height="120" rx="14" />
+                </clipPath>
+              </defs>
+
+              <!-- Soft Pastel Editorial Surface -->
+              <rect x="4" y="4" width="452" height="312" rx="22" fill="url(#pastelBackdrop)" class="dark:opacity-20" />
+
+              <!-- Geometric Pastel Node Accents -->
+              <circle cx="412" cy="48" r="18" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4" class="anim-float" />
+              <rect x="28" y="254" width="28" height="28" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4" class="anim-float" />
+
+              <!-- PCB Trace Paths with Traveling Signal Pulses -->
+              <path d="M168 186 V232 H250" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
+              <path d="M168 186 V232 H250" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" class="anim-trace" />
+
+              <path d="M312 112 H368 V192" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
+              <path d="M312 112 H368 V192" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" class="anim-trace" />
+
+              <path d="M250 264 H104 V224" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
+              <path d="M250 264 H104 V224" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" class="anim-trace" />
+
+              <!-- Glowing Circuit Nodes -->
+              <circle cx="368" cy="112" r="4.5" fill="#7C3AED" class="anim-node" />
+              <circle cx="104" cy="224" r="4.5" fill="#0D9488" class="anim-node" />
+              <circle cx="168" cy="232" r="4" fill="#0284C7" class="anim-node" />
+
+              <!-- Oscilloscope Display Card -->
+              <g class="anim-float">
+                <rect x="22" y="26" width="292" height="160" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
+                <circle cx="40" cy="40" r="3" fill="#FDA4AF" />
+                <circle cx="52" cy="40" r="3" fill="#FDBA74" />
+                <circle cx="64" cy="40" r="3" fill="#5EEAD4" />
+                <text x="234" y="43" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748B">CH1 · CH2 SYNC</text>
+
+                <!-- Screen Grid -->
+                <rect x="34" y="52" width="268" height="120" rx="14" fill="#FAF9F6" stroke="#ECEAE4" stroke-width="1.2" />
+                <line x1="34" y1="82" x2="302" y2="82" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="34" y1="112" x2="302" y2="112" stroke="#CBD5E1" stroke-width="1" />
+                <line x1="34" y1="142" x2="302" y2="142" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="101" y1="52" x2="101" y2="172" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="168" y1="52" x2="168" y2="172" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="235" y1="52" x2="235" y2="172" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+
+                <!-- Animated Dual Channel Waveforms -->
+                <g clip-path="url(#waveClip)">
+                  <path class="anim-wave" d="M14 112 Q34 72 54 112 T94 112 T134 112 T174 112 T214 112 T254 112 T294 112 T334 112 T374 112" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                  <path class="anim-wave-slow" d="M14 112 Q34 140 54 112 T94 112 T134 112 T174 112 T214 112 T254 112 T294 112 T334 112 T374 112" stroke="#0D9488" stroke-width="1.9" stroke-opacity="0.78" stroke-linecap="round" fill="none" />
+                </g>
+              </g>
+
+              <!-- Pastel Silicon MCU / DSP Package -->
+              <g transform="translate(250, 192)">
+                <!-- Chip Pins -->
+                <rect x="20" y="-9" width="6" height="10" rx="2" fill="#C4B5FD" />
+                <rect x="42" y="-9" width="6" height="10" rx="2" fill="#93C5FD" />
+                <rect x="64" y="-9" width="6" height="10" rx="2" fill="#99F6E4" />
+                <rect x="86" y="-9" width="6" height="10" rx="2" fill="#FDBA74" />
+                <rect x="108" y="-9" width="6" height="10" rx="2" fill="#C4B5FD" />
+
+                <rect x="20" y="95" width="6" height="10" rx="2" fill="#99F6E4" />
+                <rect x="42" y="95" width="6" height="10" rx="2" fill="#C4B5FD" />
+                <rect x="64" y="95" width="6" height="10" rx="2" fill="#93C5FD" />
+                <rect x="86" y="95" width="6" height="10" rx="2" fill="#FDA4AF" />
+                <rect x="108" y="95" width="6" height="10" rx="2" fill="#99F6E4" />
+
+                <rect x="0" y="0" width="134" height="96" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.8" />
+                <rect x="14" y="14" width="106" height="68" rx="11" fill="#F3EEFF" stroke="#DDD6FE" stroke-width="1.2" />
+                <circle cx="26" cy="26" r="3" fill="#7C3AED" class="anim-node" />
+                <text x="67" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#181C24">MCU · DSP</text>
+                <text x="67" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7C3AED">HARDWARE CORE</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SELECTED WORK — EXACTLY 7 PROJECTS IN EXACT ORDER (01-07)
+            Symmetrical 2-3-2 desktop grid, ZERO filter tabs
+         ========================================================= -->
+    <section id="work" class="widescreen-wrap py-14 sm:py-16">
+      <div class="mb-9 reveal">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Selected Work</h2>
+        <p class="text-sm sm:text-base text-muted dark:text-slate-400 mt-1.5">
+          Seven hardware, signal processing, and embedded builds. Select any project to inspect the full case study.
+        </p>
+      </div>
+
+      <!-- Symmetrical 6-Column Grid: Row 1 (3+3), Row 2 (2+2+2), Row 3 (3+3) -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+
+        <!-- 01. AHEAD -->
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Custom SVG: Acoustic Wavefront Ripples + Sensor Triangulation Nodes -->
+            <div class="h-44 bg-pastel-lavenderBg/80 dark:bg-purple-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[300px]" aria-hidden="true">
+                <circle cx="160" cy="70" r="54" stroke="#DDD6FE" stroke-width="1.2" stroke-dasharray="4 4" />
+                <circle cx="160" cy="70" r="36" stroke="#C4B5FD" stroke-width="1.2" />
+                <circle cx="160" cy="70" r="22" stroke="#7C3AED" stroke-width="1.8" class="anim-ripple-1" />
+                <circle cx="160" cy="70" r="22" stroke="#7C3AED" stroke-width="1.4" class="anim-ripple-2" />
+                <line x1="70" y1="108" x2="160" y2="70" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3" />
+                <line x1="250" y1="104" x2="160" y2="70" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3" />
+                <line x1="158" y1="18" x2="160" y2="70" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="3 3" />
+                <circle cx="70" cy="108" r="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+                <circle cx="250" cy="104" r="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+                <circle cx="158" cy="18" r="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+                <circle cx="160" cy="70" r="6" fill="#7C3AED" />
+                <circle cx="160" cy="70" r="2.5" fill="#FFFFFF" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-lavenderBg dark:bg-purple-900/40 text-pastel-lavenderAccent dark:text-purple-300">[01]</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+                AHEAD &mdash; Acoustic Hyper-Localization Engine &amp; Alert Detection
+              </h3>
+              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+                Multi-sensor acoustic localization and disaster alert pipeline using MATLAB DSP (FFT, 3-sigma noise thresholding, cross-correlation TDOA), MQTT/HTTP telemetry, Node-RED workflows, and ntfy real-time notifications on a tactical map dashboard.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="code-pill">MATLAB DSP</span>
+                <span class="code-pill">TDOA</span>
+                <span class="code-pill">MQTT / HTTP</span>
+                <span class="code-pill">Node-RED</span>
+                <span class="code-pill">ntfy</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
+            <button type="button" data-project="0" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent dark:hover:text-purple-300 transition-colors inline-flex items-center gap-1.5">
+              Case Study <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 02. Solar PV Array Fault Detector -->
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Custom SVG: Solar Cell Grid + Animated I-V / P-V Curve -->
+            <div class="h-44 bg-pastel-peachBg/80 dark:bg-amber-950/20 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[300px]" aria-hidden="true">
+                <rect x="24" y="34" width="94" height="72" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.8" />
+                <line x1="55" y1="34" x2="55" y2="106" stroke="#FED7AA" stroke-width="1.3" />
+                <line x1="86" y1="34" x2="86" y2="106" stroke="#FED7AA" stroke-width="1.3" />
+                <line x1="24" y1="58" x2="118" y2="58" stroke="#FED7AA" stroke-width="1.3" />
+                <line x1="24" y1="82" x2="118" y2="82" stroke="#FED7AA" stroke-width="1.3" />
+                <rect x="142" y="24" width="154" height="92" rx="12" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.6" />
+                <line x1="158" y1="100" x2="282" y2="100" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="158" y1="38" x2="158" y2="100" stroke="#CBD5E1" stroke-width="1.2" />
+                <path d="M158 48 H228 Q258 48 266 100" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" fill="none" class="anim-curve" />
+                <path d="M158 100 Q218 32 266 100" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" fill="none" />
+                <circle cx="242" cy="54" r="4" fill="#D97706" class="anim-node" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300">[02]</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+                Solar PV Array Fault Detector
+              </h3>
+              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+                Statistical fault detection and classification engine for photovoltaic arrays analyzing I-V and P-V signal curves with a Random Forest model, deployed as an interactive dual-panel Gradio web app on Hugging Face Spaces.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="code-pill">Python</span>
+                <span class="code-pill">Random Forest</span>
+                <span class="code-pill">Google Colab</span>
+                <span class="code-pill">Gradio</span>
+                <span class="code-pill">Hugging Face</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between gap-3">
+            <button type="button" data-project="1" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-peachAccent dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+              Case Study <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a href="https://huggingface.co/spaces/vyshu2k07/PV-Fault-Detector" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-pastel-peachAccent dark:text-amber-300 hover:underline inline-flex items-center gap-1">
+              Live App <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 03. Computer Vision — ASL Recognition & Eye-Blink Controller -->
+        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Custom SVG: Wireframe Hand Landmarks + Optical Frame Brackets -->
+            <div class="h-40 bg-pastel-skyBg/80 dark:bg-sky-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+              <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[230px]" aria-hidden="true">
+                <!-- Optical Frame Brackets -->
+                <path d="M54 32 V20 H68 M192 20 H206 V32 M54 98 V110 H68 M192 110 H206 V98" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Hand Wireframe -->
+                <g stroke="#0284C7" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round">
+                  <line x1="130" y1="104" x2="98" y2="82" />
+                  <line x1="98" y1="82" x2="86" y2="62" />
+                  <line x1="130" y1="104" x2="112" y2="66" />
+                  <line x1="112" y1="66" x2="108" y2="34" />
+                  <line x1="130" y1="104" x2="130" y2="60" />
+                  <line x1="130" y1="60" x2="130" y2="26" />
+                  <line x1="130" y1="104" x2="148" y2="66" />
+                  <line x1="148" y1="66" x2="152" y2="34" />
+                  <line x1="130" y1="104" x2="164" y2="76" />
+                  <line x1="164" y1="76" x2="174" y2="50" />
+                </g>
+                <circle cx="130" cy="104" r="4" fill="#0284C7" class="anim-node" />
+                <circle cx="86" cy="62" r="3.5" fill="#7C3AED" class="anim-node" />
+                <circle cx="108" cy="34" r="3.5" fill="#0284C7" class="anim-node" />
+                <circle cx="130" cy="26" r="3.5" fill="#7C3AED" class="anim-node" />
+                <circle cx="152" cy="34" r="3.5" fill="#0284C7" class="anim-node" />
+                <circle cx="174" cy="50" r="3.5" fill="#7C3AED" class="anim-node" />
+              </svg>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-skyBg dark:bg-sky-900/40 text-pastel-skyAccent dark:text-sky-300">[03]</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+                Computer Vision &mdash; ASL Recognition &amp; Eye-Blink Controller
+              </h3>
+              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+                Real-time vision interfaces built in Python using OpenCV and MediaPipe—combining 21-landmark American Sign Language (ASL) gesture classification with an Eye-Aspect-Ratio (EAR) blink detector that triggers wireless ESP32 HTTP commands.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="code-pill">Python</span>
+                <span class="code-pill">OpenCV</span>
+                <span class="code-pill">MediaPipe</span>
+                <span class="code-pill">ESP32</span>
+                <span class="code-pill">HTTP</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
+            <button type="button" data-project="2" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-skyAccent dark:hover:text-sky-300 transition-colors inline-flex items-center gap-1.5">
+              Case Study <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 04. IoT Coal Mine Safety Monitoring System -->
+        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Custom SVG: Telemetry Sensor Node + Wireless Signal Arcs & Safety Gauge -->
+            <div class="h-40 bg-pastel-roseBg/80 dark:bg-rose-950/20 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+              <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[230px]" aria-hidden="true">
+                <!-- Sensor Node -->
+                <rect x="34" y="46" width="58" height="44" rx="10" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.8" />
+                <text x="63" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#181C24">GAS</text>
+                <text x="63" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#E11D48">TEMP</text>
+                <!-- Wireless Signal Arcs -->
+                <path d="M106 58 Q116 68 106 78" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" class="anim-node" />
+                <path d="M118 50 Q132 68 118 86" stroke="#E11D48" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round" class="anim-node" />
+                <path d="M130 42 Q148 68 130 94" stroke="#E11D48" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round" class="anim-node" />
+                <!-- Safety Gauge -->
+                <circle cx="192" cy="68" r="30" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.8" />
+                <path d="M172 78 A22 22 0 1 1 212 78" stroke="#0D9488" stroke-width="3" stroke-linecap="round" />
+                <line x1="192" y1="68" x2="204" y2="54" stroke="#E11D48" stroke-width="2" stroke-linecap="round" />
+                <circle cx="192" cy="68" r="3.5" fill="#181C24" />
+              </svg>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-roseBg dark:bg-rose-900/40 text-pastel-roseAccent dark:text-rose-300">[04]</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+                IoT Coal Mine Safety Monitoring System
+              </h3>
+              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+                Connected underground safety telemetry prototype monitoring hazardous gas levels, ambient temperature, and environmental anomalies in real time with automated threshold alerts and live IoT dashboard logging.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="code-pill">Microcontroller / ESP</span>
+                <span class="code-pill">Gas &amp; Env Sensors</span>
+                <span class="code-pill">IoT Telemetry</span>
+                <span class="code-pill">Alerting</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
+            <button type="button" data-project="3" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-roseAccent dark:hover:text-rose-300 transition-colors inline-flex items-center gap-1.5">
+              Case Study <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 05. Li-Fi Optical Wireless Link (PC to LCD) -->
+        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Custom SVG: Light-Beam Pulses LED -> Solar Receiver -->
+            <div class="h-40 bg-pastel-lavenderBg/80 dark:bg-purple-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+              <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[230px]" aria-hidden="true">
+                <rect x="20" y="46" width="34" height="38" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" />
+                <circle cx="37" cy="65" r="9" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.5" class="anim-node" />
+                <line x1="60" y1="54" x2="146" y2="54" stroke="#7C3AED" stroke-width="2" class="anim-trace" />
+                <line x1="60" y1="65" x2="146" y2="65" stroke="#0284C7" stroke-width="2.4" class="anim-trace" />
+                <line x1="60" y1="76" x2="146" y2="76" stroke="#7C3AED" stroke-width="2" class="anim-trace" />
+                <rect x="150" y="42" width="24" height="46" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8" />
+                <rect x="186" y="40" width="54" height="50" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" />
+                <rect x="193" y="48" width="40" height="24" rx="4" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1.2" />
+                <text x="213" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#0D9488">Li-Fi</text>
+              </svg>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-lavenderBg dark:bg-purple-900/40 text-pastel-lavenderAccent dark:text-purple-300">[05]</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-mintBg dark:bg-teal-900/40 text-pastel-mintAccent dark:text-teal-300 border border-teal-200 dark:border-teal-800">Project Certificate &middot; CITD (Ministry of MSME)</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+                Li-Fi Optical Wireless Link (PC to LCD)
+              </h3>
+              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+                Visible-light text transmission chain from PC to a 16x2 I2C LCD built during industrial training at CITD (Ministry of MSME), utilizing an Arduino Uno R3, IRF540 MOSFET driver, 3W LED transmitter, 5V solar panel receiver, and LM358 amplifier.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="code-pill">Arduino Uno</span>
+                <span class="code-pill">IRF540 MOSFET</span>
+                <span class="code-pill">3W LED</span>
+                <span class="code-pill">LM358</span>
+                <span class="code-pill">16x2 I2C LCD</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
+            <button type="button" data-project="4" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent dark:hover:text-purple-300 transition-colors inline-flex items-center gap-1.5">
+              Case Study <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 06. AI-Enabled Sign-Language-to-Speech Smart Glove -->
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Custom SVG: Sensor Glove Silhouette with 5 Flex-Channel Traces -->
+            <div class="h-44 bg-pastel-mintBg/80 dark:bg-teal-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[290px]" aria-hidden="true">
+                <path d="M84 114 V66 C84 60 92 60 92 66 V78 M92 78 V36 C92 30 102 30 102 36 V72 M102 72 V24 C102 18 112 18 112 24 V70 M112 70 V28 C112 22 122 22 122 28 V72 M122 72 V44 C122 38 132 38 132 44 V92 C132 108 120 118 106 118 H92 C86 118 84 116 84 114 Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-linejoin="round" />
+                <line x1="88" y1="68" x2="88" y2="86" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" class="anim-node" />
+                <line x1="97" y1="38" x2="97" y2="66" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" class="anim-node" />
+                <line x1="107" y1="26" x2="107" y2="62" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" class="anim-node" />
+                <line x1="117" y1="30" x2="117" y2="64" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" class="anim-node" />
+                <line x1="127" y1="46" x2="127" y2="72" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" class="anim-node" />
+                <!-- Audio Output Bars -->
+                <rect x="182" y="58" width="6" height="24" rx="3" fill="#0D9488" fill-opacity="0.45" class="anim-node" />
+                <rect x="196" y="44" width="6" height="52" rx="3" fill="#0D9488" fill-opacity="0.75" class="anim-node" />
+                <rect x="210" y="34" width="6" height="72" rx="3" fill="#0D9488" class="anim-node" />
+                <rect x="224" y="48" width="6" height="44" rx="3" fill="#0D9488" fill-opacity="0.65" class="anim-node" />
+                <rect x="238" y="60" width="6" height="20" rx="3" fill="#0D9488" fill-opacity="0.4" class="anim-node" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-mintBg dark:bg-teal-900/40 text-pastel-mintAccent dark:text-teal-300">[06]</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-mintBg dark:bg-teal-900/40 text-pastel-mintAccent dark:text-teal-300 border border-teal-200 dark:border-teal-800">Project Certificate</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+                AI-Enabled Sign-Language-to-Speech Smart Glove
+              </h3>
+              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+                Wearable assistive hardware prototype capturing finger flexion and 9-DOF hand orientation via five flex sensors, MCP3208 12-bit ADC, and ICM-20948 IMU on a Raspberry Pi 4B, translating gestures into speech with the Gemini API.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="code-pill">Raspberry Pi 4B</span>
+                <span class="code-pill">MCP3208 ADC</span>
+                <span class="code-pill">ICM-20948 IMU</span>
+                <span class="code-pill">Flex Sensors</span>
+                <span class="code-pill">Gemini API</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
+            <button type="button" data-project="5" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-mintAccent dark:hover:text-teal-300 transition-colors inline-flex items-center gap-1.5">
+              Case Study <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 07. 2D CNC Writing Machine -->
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Custom SVG: XY Gantry Rails with Animated Pen Head -->
+            <div class="h-44 bg-pastel-peachBg/80 dark:bg-amber-950/20 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[290px]" aria-hidden="true">
+                <rect x="52" y="24" width="216" height="92" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.8" />
+                <line x1="34" y1="38" x2="286" y2="38" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+                <line x1="34" y1="102" x2="286" y2="102" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+                <path d="M84 82 C112 42, 148 96, 178 64 C196 46, 214 70, 228 60" stroke="#D97706" stroke-width="2.3" stroke-linecap="round" fill="none" class="anim-curve" />
+                <g class="anim-gantry">
+                  <rect x="76" y="56" width="16" height="24" rx="5" fill="#FFF7ED" stroke="#D97706" stroke-width="1.8" />
+                  <circle cx="84" cy="80" r="3" fill="#D97706" />
+                </g>
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300">[07]</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800">Project Certificate</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+                2D CNC Writing Machine
+              </h3>
+              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+                Automated XY-axis electromechanical plotting and writing machine combining stepper/servo kinematics, microcontroller motion control, and coordinate path execution for precision automated text drawing.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="code-pill">Microcontroller</span>
+                <span class="code-pill">Stepper / Servo Kinematics</span>
+                <span class="code-pill">XY Gantry</span>
+                <span class="code-pill">Embedded C</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
+            <button type="button" data-project="6" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-peachAccent dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+              Case Study <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TECH STACK (EXACT GITHUB README MIRROR — NO FOOTNOTES)
+         ========================================================= -->
+    <section id="tech-stack" class="widescreen-wrap py-14 sm:py-16">
+      <div class="mb-9 reveal">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Tech Stack</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <!-- 1. Languages & HDL (Purple #8957E5) -->
+        <div class="md:col-span-2 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #8957E5;"></div>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Languages &amp; HDL</h3>
+          <div class="flex flex-wrap gap-2 pl-1.5">
+            <span class="code-pill">C / C++ / Java / Python</span>
+            <span class="code-pill">MATLAB</span>
+            <span class="code-pill">Verilog HDL</span>
+          </div>
+        </div>
+
+        <!-- 2. Hardware, EDA & VLSI (Green #3FB950) -->
+        <div class="md:col-span-2 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #3FB950;"></div>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Hardware, EDA &amp; VLSI</h3>
+          <div class="flex flex-wrap gap-2 pl-1.5">
+            <span class="code-pill">NI Multisim</span>
+            <span class="code-pill">PCB Design (KiCad &amp; Zero-PCB)</span>
+            <span class="code-pill">ModelSim</span>
+            <span class="code-pill">Xilinx Vivado</span>
+          </div>
+        </div>
+
+        <!-- 3. Embedded Systems & IoT (Blue #2F81F7) -->
+        <div class="md:col-span-2 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #2F81F7;"></div>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Embedded Systems &amp; IoT</h3>
+          <div class="flex flex-wrap gap-2 pl-1.5">
+            <span class="code-pill">8051 (Keil) / Arduino / ESP</span>
+            <span class="code-pill">Raspberry Pi</span>
+            <span class="code-pill">HTTP / MQTT</span>
+            <span class="code-pill">ThingSpeak / Node-RED / ntfy</span>
+          </div>
+        </div>
+
+        <!-- 4. Signal Processing & ML (Amber #D29922) -->
+        <div class="md:col-span-3 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #D29922;"></div>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Signal Processing &amp; ML</h3>
+          <div class="flex flex-wrap gap-2 pl-1.5">
+            <span class="code-pill">LabVIEW</span>
+            <span class="code-pill">Google Colab</span>
+            <span class="code-pill">Hugging Face</span>
+            <span class="code-pill">Gradio</span>
+          </div>
+        </div>
+
+        <!-- 5. Development Tools (Coral #F85149) -->
+        <div class="md:col-span-3 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #F85149;"></div>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Development Tools</h3>
+          <div class="flex flex-wrap gap-2 pl-1.5">
+            <span class="code-pill">MS Office</span>
+            <span class="code-pill">Canva</span>
+            <span class="code-pill">VS Code</span>
+            <span class="code-pill">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CREDENTIALS, CERTIFICATIONS & HONOURS
+            Part A: Technical | Part B: Non-Technical
+         ========================================================= -->
+    <section id="credentials" class="widescreen-wrap py-14 sm:py-16">
+      <div class="mb-9 reveal">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Credentials, Certifications &amp; Honours</h2>
+      </div>
+
+      <!-- PART A: TECHNICAL CERTIFICATIONS & WORKSHOPS -->
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-muted dark:text-slate-400 mb-4 reveal">Part A &mdash; Technical Certifications &amp; Workshops</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- 1. Project Certifications (Mint) -->
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-mintBg/60 dark:bg-darkCard border border-teal-200/80 dark:border-darkBorder">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-pastel-mintAccent dark:text-teal-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Project Certifications</h3>
+            </div>
+            <ul class="space-y-3">
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Li-Fi Optical Communication (PC to LCD)</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Industrial Training Project Certificate &middot; Central Institute of Tool Design (CITD), Ministry of MSME</p>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">AI-Enabled Sign-Language-to-Speech Smart Glove</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Project Certificate</p>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">2D CNC Writing Machine</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Project Certificate</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 2. NPTEL (SWAYAM) Certifications (Sky Blue) -->
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-skyBg/60 dark:bg-darkCard border border-sky-200/80 dark:border-darkBorder">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-pastel-skyAccent dark:text-sky-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">NPTEL (SWAYAM)</h3>
+            </div>
+            <ul class="space-y-3">
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-semibold text-sm text-ink dark:text-slate-100">Digital Circuits (DC)</p>
+                  <p class="text-xs text-muted dark:text-slate-400 mt-0.5">NPTEL Online Certification</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800 whitespace-nowrap">Elite Certificate</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Microprocessors and Microcontrollers (MPMC)</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Certified &middot; NPTEL / SWAYAM</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. Industry Courses & Workshops (Lavender) -->
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-lavenderBg/60 dark:bg-darkCard border border-purple-200/80 dark:border-darkBorder">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-pastel-lavenderAccent dark:text-purple-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Industry Courses &amp; Workshops</h3>
+            </div>
+            <ul class="space-y-2.5">
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">ArcLabs</p>
+                <p class="text-xs text-muted dark:text-slate-400">AI &amp; IoT Hands-on Workshop Certificate</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">IBM SkillsBuild</p>
+                <p class="text-xs text-muted dark:text-slate-400">Generative AI &amp; CognitiveX Hackathon Certification (with SmartBridge &amp; FutureSkills Prime)</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Infosys Springboard</p>
+                <p class="text-xs text-muted dark:text-slate-400">Technical Course Certifications</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">IEEE Hands-on Workshop</p>
+                <p class="text-xs text-muted dark:text-slate-400">AI-Driven Smart IoT (Anurag University)</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Brainovision</p>
+                <p class="text-xs text-muted dark:text-slate-400">Essential Skills Training Program (ESTP)</p>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PART B: NON-TECHNICAL HONOURS, MERIT & LEADERSHIP -->
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-muted dark:text-slate-400 mb-4 reveal">Part B &mdash; Non-Technical Honours, Merit &amp; Leadership</p>
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+
+          <!-- 1. Academic Merit Certificates (All 3 Diploma Years) -->
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">Academic Merit Certificates</h3>
+            <p class="text-xs font-mono text-pastel-peachAccent dark:text-amber-300 mt-0.5">All 3 Diploma Years</p>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Awarded separate Merit Certificates for each of the three years of Diploma in ECE (Year 1, Year 2, and Year 3).
+            </p>
+          </div>
+
+          <!-- 2. NCC — Elocution Prizes -->
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 dark:bg-darkCard border border-rose-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">NCC &mdash; Elocution Prizes</h3>
+            <p class="text-xs font-mono text-pastel-roseAccent dark:text-rose-300 mt-0.5">2 Prizes Won</p>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Won 2 Prizes in NCC Elocution competitions.
+            </p>
+          </div>
+
+          <!-- 3. TASK Telangana -->
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">TASK Telangana</h3>
+            <p class="text-xs font-mono text-pastel-peachAccent dark:text-amber-300 mt-0.5">Coordinator &amp; Participant</p>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Student Coordinator Certificate &amp; Participation Certificate from Telangana Academy for Skill and Knowledge (TASK).
+            </p>
+          </div>
+
+          <!-- 4. Anchoring Certificate -->
+          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 dark:bg-darkCard border border-rose-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">Anchoring Certificate</h3>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Official Anchoring Certificate for hosting college events and technical sessions.
+            </p>
+          </div>
+
+          <!-- 5. College Fests — PPTs, Essays & Seminars -->
+          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">College Fests &mdash; PPTs, Essays &amp; Seminars</h3>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Multiple certificates earned across inter- and intra-college fests for Technical Paper/PPT Presentations, Essay Writing, and Seminars.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. EDUCATION TIMELINE (COMPACT 3-CARD HORIZONTAL STRIP)
+         ========================================================= -->
+    <section id="education" class="widescreen-wrap py-14 sm:py-16">
+      <div class="mb-9 reveal">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Education</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- B.Tech -->
+        <div class="editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-pastel-mintAccent"></div>
+          <span class="font-mono text-xs font-semibold text-pastel-mintAccent dark:text-teal-300">B.Tech in ECE</span>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mt-1.5 leading-snug">
+            Anurag University - School of Engineering
+          </h3>
+          <p class="text-xs text-muted dark:text-slate-400 mt-2">Hyderabad &middot; Pursuing</p>
+        </div>
+
+        <!-- Diploma -->
+        <div class="editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-pastel-skyAccent"></div>
+          <span class="font-mono text-xs font-semibold text-pastel-skyAccent dark:text-sky-300">Diploma in ECE</span>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mt-1.5 leading-snug">
+            TKR College of Engineering and Technology, SBTET
+          </h3>
+          <p class="text-xs text-muted dark:text-slate-400 mt-2">Telangana &middot; Completed</p>
+        </div>
+
+        <!-- Industrial Training -->
+        <div class="editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-pastel-lavenderAccent"></div>
+          <span class="font-mono text-xs font-semibold text-pastel-lavenderAccent dark:text-purple-300">Industrial Training (ECE)</span>
+          <h3 class="font-display font-bold text-base text-ink dark:text-white mt-1.5 leading-snug">
+            Central Institute of Tool Design (CITD), Ministry of MSME
+          </h3>
+          <p class="text-xs text-muted dark:text-slate-400 mt-2">Balanagar, Hyderabad &middot; Completed</p>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="code-pill">Verilog HDL</span>
+            <span class="code-pill">Python</span>
+            <span class="code-pill">PCB Design</span>
+            <span class="code-pill">IoT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. GET IN TOUCH / CLOSING BAND
+         ========================================================= -->
+    <section id="contact" class="widescreen-wrap pt-14 pb-8">
+      <div class="reveal rounded-3xl bg-gradient-to-br from-pastel-lavenderBg/75 via-white to-pastel-mintBg/70 dark:from-darkCard dark:via-darkCard dark:to-darkCard border border-borderLight dark:border-darkBorder p-8 sm:p-12">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Get in Touch</h2>
+            <p class="text-sm sm:text-base text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Open to engineering discussions, hardware collaborations, and new opportunities.
+            </p>
+          </div>
+
+          <!-- Interactive Email Pill with mailto + 1-click Copy -->
+          <div class="inline-flex items-center gap-2 rounded-full bg-white dark:bg-darkCanvas border border-borderLight dark:border-darkBorder pl-4 pr-2 py-2 shadow-sm self-start lg:self-auto">
+            <a href="mailto:vyshu2k07@gmail.com" class="font-mono text-xs sm:text-sm font-medium text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent dark:hover:text-purple-300 transition-colors">
+              vyshu2k07@gmail.com
+            </a>
+            <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-pastel-lavenderBg dark:bg-purple-900/50 text-pastel-lavenderAccent dark:text-purple-200 hover:brightness-95 transition">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Platform Links -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <!-- Email -->
+          <a href="mailto:vyshu2k07@gmail.com" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-roseBg dark:bg-rose-950/60 text-pastel-roseAccent dark:text-rose-300 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-roseAccent transition-colors">Email</p>
+              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">vyshu2k07@gmail.com</p>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/sri-vaishnavi-g" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-skyBg dark:bg-sky-950/60 text-pastel-skyAccent dark:text-sky-300 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-skyAccent transition-colors">LinkedIn</p>
+              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">in/sri-vaishnavi-g</p>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/Sri-Vaishnavi-G" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-lavenderBg dark:bg-purple-950/60 text-pastel-lavenderAccent dark:text-purple-300 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-lavenderAccent transition-colors">GitHub</p>
+              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">Sri-Vaishnavi-G</p>
+            </div>
+          </a>
+
+          <!-- ORCID -->
+          <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-mintBg dark:bg-teal-950/60 text-pastel-mintAccent dark:text-teal-300 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8.6 16.5H7.2V9.8h1.4v6.7zm-.7-7.6c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm8.4 4.3c0 2.1-1.4 3.3-3.6 3.3h-2.5V9.8h2.5c2.2 0 3.6 1.2 3.6 3.4zm-1.5 0c0-1.4-.8-2.1-2.2-2.1h-1v4.2h1c1.4 0 2.2-.7 2.2-2.1z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-mintAccent transition-colors">ORCID</p>
+              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">Research Profile</p>
+            </div>
+          </a>
+
+          <!-- Hugging Face -->
+          <a href="https://huggingface.co/vyshu2k07" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-peachBg dark:bg-amber-950/60 text-pastel-peachAccent dark:text-amber-300 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path stroke-linecap="round" d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-peachAccent transition-colors">Hugging Face</p>
+              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">vyshu2k07</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="widescreen-wrap py-6 border-t border-borderLight dark:border-darkBorder flex items-center justify-between text-xs text-muted dark:text-slate-500">
+    <p>&copy; 2026 Gottumukkala Sri Vaishnavi</p>
+    <a href="#hero" class="hover:text-ink dark:hover:text-slate-200 transition-colors">Back to top &uarr;</a>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT CASE STUDY MODAL
+       ========================================================= -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-canvas dark:bg-darkCard border border-borderLight dark:border-darkBorder shadow-2xl p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-borderLight dark:border-darkBorder">
+        <div>
+          <span id="modal-num" class="font-mono text-xs font-semibold text-pastel-lavenderAccent dark:text-purple-300">[01]</span>
+          <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink dark:text-white mt-1">Project Title</h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-white dark:bg-darkCanvas border border-borderLight dark:border-darkBorder flex items-center justify-center text-muted hover:text-ink dark:hover:text-white transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-5 mt-5 text-sm leading-relaxed text-muted dark:text-slate-300">
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-white font-semibold mb-1.5">Problem</h4>
+          <p id="modal-problem"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-white font-semibold mb-2">Architecture &amp; Hardware</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-1.5 mb-2.5"></div>
+          <p id="modal-architecture"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-darkCanvas border border-borderLight dark:border-darkBorder">
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-pastel-mintAccent dark:text-teal-300 font-semibold mb-1">Outcome</h4>
+          <p id="modal-outcome" class="text-ink dark:text-slate-200"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-borderLight dark:border-darkBorder flex flex-wrap items-center justify-between gap-3">
+        <a href="https://github.com/Sri-Vaishnavi-G" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent transition-colors">
+          View Repositories on GitHub &rarr;
+        </a>
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:brightness-95 transition">
+          Live App &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Toast Notification -->
+  <div id="copy-toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-ink dark:bg-white text-canvas dark:text-ink text-xs font-medium shadow-lg opacity-0 translate-y-3 pointer-events-none">
+    Copied!
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT: THEME, MODAL, SCROLL REVEAL, COPY
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Project Case Study Data (Exact Order 01 -> 07) */
+      const PROJECTS = [
+        {
+          num: '[01]',
+          title: 'AHEAD — Acoustic Hyper-Localization Engine & Alert Detection',
+          problem: 'Locating impulsive acoustic events accurately in noisy environments and dispatching actionable coordinates in real time without manual monitoring.',
+          stack: ['MATLAB DSP', 'FFT / 3-Sigma Gate', 'Cross-Correlation TDOA', 'MQTT / HTTP', 'Node-RED', 'ntfy'],
+          architecture: 'Built a multi-sensor MATLAB DSP pipeline applying FFT spectral analysis, 3-sigma noise thresholding, and cross-correlation TDOA multilateration to triangulate sound coordinates. Streamed telemetry via MQTT/HTTP into Node-RED workflows driving a tactical map dashboard and ntfy push alerts.',
+          outcome: 'Achieved repeatable acoustic coordinate estimation paired with automated, low-latency alert delivery to mobile devices.',
+          liveUrl: ''
+        },
+        {
+          num: '[02]',
+          title: 'Solar PV Array Fault Detector',
+          problem: 'Detecting and classifying electrical faults in photovoltaic arrays from I-V and P-V signal curve distortions under varying irradiance and operating conditions.',
+          stack: ['Python', 'Random Forest', 'Google Colab', 'Gradio', 'Hugging Face'],
+          architecture: 'Extracted electrical curve features from photovoltaic I-V and P-V signals and trained a Random Forest classifier in Google Colab. Deployed the diagnostic engine as an interactive dual-panel Gradio web application hosted on Hugging Face Spaces.',
+          outcome: 'Delivered a publicly accessible web tool that classifies normal and faulty PV array states interactively from signal inputs.',
+          liveUrl: 'https://huggingface.co/spaces/vyshu2k07/PV-Fault-Detector'
+        },
+        {
+          num: '[03]',
+          title: 'Computer Vision — ASL Recognition & Eye-Blink Controller',
+          problem: 'Creating accessible, touch-free human-computer and IoT control interfaces using standard monocular webcams without dedicated depth sensors.',
+          stack: ['Python', 'OpenCV', 'MediaPipe', 'ESP32', 'HTTP'],
+          architecture: 'Developed two real-time Python vision pipelines: a 21-landmark MediaPipe hand geometry classifier for American Sign Language (ASL) gestures, and an Eye-Aspect-Ratio (EAR) blink detector that filters intentional blinks and sends wireless HTTP control commands to an ESP32.',
+          outcome: 'Demonstrated responsive real-time gesture classification and hands-free wireless hardware switching over local Wi-Fi.',
+          liveUrl: ''
+        },
+        {
+          num: '[04]',
+          title: 'IoT Coal Mine Safety Monitoring System',
+          problem: 'Monitoring hazardous gas buildup, ambient temperature spikes, and environmental anomalies in confined underground spaces before conditions become critical.',
+          stack: ['Microcontroller / ESP', 'Gas & Env Sensors', 'IoT Telemetry', 'Alerting'],
+          architecture: 'Interfaced gas and environmental sensors with a Wi-Fi-enabled microcontroller node to continuously sample underground air quality and temperature, transmitting live telemetry to a dashboard with automated threshold alerting.',
+          outcome: 'Built a connected safety telemetry prototype providing continuous environmental logging and immediate hazard notifications.',
+          liveUrl: ''
+        },
+        {
+          num: '[05]',
+          title: 'Li-Fi Optical Wireless Link (PC to LCD)',
+          problem: 'Transmitting serial text data wirelessly across free space using visible light modulation rather than radio-frequency modules.',
+          stack: ['Arduino Uno', 'IRF540 MOSFET', '3W LED', '5V Solar Panel', 'LM358', '16x2 I2C LCD'],
+          architecture: 'Engineered the transmitter using an Arduino Uno R3 driving an IRF540 MOSFET to modulate a 3W LED with serial ASCII text from a PC. Built the optical receiver using a 5V solar panel coupled to an LM358 operational amplifier stage to recover clean logic levels for a 16x2 I2C LCD.',
+          outcome: 'Successfully demonstrated visible-light PC-to-LCD text transmission; awarded an Industrial Training Project Certificate from CITD (Ministry of MSME).',
+          liveUrl: ''
+        },
+        {
+          num: '[06]',
+          title: 'AI-Enabled Sign-Language-to-Speech Smart Glove',
+          problem: 'Translating physical hand gestures into natural spoken audio using a self-contained wearable hardware prototype.',
+          stack: ['Raspberry Pi 4B', 'MCP3208 12-bit ADC', 'ICM-20948 9-DOF IMU', '5x Flex Sensors', 'Gemini API'],
+          architecture: 'Mounted five flex sensors along the glove fingers and read them via an MCP3208 12-bit SPI ADC alongside an ICM-20948 9-DOF IMU on a Raspberry Pi 4B. Mapped finger flexion and hand orientation data into gesture recognition and speech output powered by the Gemini API.',
+          outcome: 'Completed a working wearable assistive prototype awarded a Project Certificate.',
+          liveUrl: ''
+        },
+        {
+          num: '[07]',
+          title: '2D CNC Writing Machine',
+          problem: 'Automating precision text writing and geometric path plotting on paper using coordinated dual-axis electromechanical motion.',
+          stack: ['Microcontroller', 'Stepper / Servo Kinematics', 'XY Gantry', 'Embedded C'],
+          architecture: 'Constructed an XY-axis linear gantry driven by stepper motors with a servo-actuated pen lift mechanism, programmed in Embedded C to execute coordinate paths smoothly across the drafting surface.',
+          outcome: 'Produced repeatable automated text drawing and earned a Project Certificate.',
+          liveUrl: ''
+        }
+      ];
+
+      /* 2. Quiet Light / Dark Theme Toggle (Defaults to Canva-Pastel Light) */
+      const themeBtn = document.getElementById('theme-toggle');
+      const htmlEl = document.documentElement;
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          htmlEl.classList.toggle('dark');
+        });
+      }
+
+      /* 3. Case Study Modal Logic */
+      const modal = document.getElementById('case-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalNum = document.getElementById('modal-num');
+      const modalTitle = document.getElementById('modal-title');
+      const modalProblem = document.getElementById('modal-problem');
+      const modalStack = document.getElementById('modal-stack');
+      const modalArchitecture = document.getElementById('modal-architecture');
+      const modalOutcome = document.getElementById('modal-outcome');
+      const modalLiveLink = document.getElementById('modal-live-link');
+
+      function openModal(index) {
+        const item = PROJECTS[index];
+        if (!item) return;
+
+        modalNum.textContent = item.num;
+        modalTitle.textContent = item.title;
+        modalProblem.textContent = item.problem;
+        modalArchitecture.textContent = item.architecture;
+        modalOutcome.textContent = item.outcome;
+
+        modalStack.innerHTML = '';
+        item.stack.forEach(function (tool) {
+          const span = document.createElement('span');
+          span.className = 'code-pill';
+          span.textContent = tool;
+          modalStack.appendChild(span);
+        });
+
+        if (item.liveUrl) {
+          modalLiveLink.href = item.liveUrl;
+          modalLiveLink.classList.remove('hidden');
+        } else {
+          modalLiveLink.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-modal-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = parseInt(btn.getAttribute('data-project'), 10);
+          openModal(idx);
+        });
+      });
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeModal);
+      }
+
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      /* 4. 1-Click Copy Email with Toast & Inline Feedback */
+      const copyBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('copy-toast');
+      let toastTimer = null;
+
+      function showCopyFeedback() {
+        if (copyBtn) {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () {
+            copyBtn.textContent = 'Copy';
+          }, 1800);
+        }
+        if (toast) {
+          toast.classList.remove('opacity-0', 'translate-y-3');
+          toast.classList.add('opacity-100', 'translate-y-0');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.add('opacity-0', 'translate-y-3');
+            toast.classList.remove('opacity-100', 'translate-y-0');
+          }, 2000);
+        }
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = 'vyshu2k07@gmail.com';
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showCopyFeedback();
+          } catch (err) {
+            /* Ignore if clipboard copy is blocked */
+          }
+        });
+      }
+
+      /* 5. Scroll Reveal & Active Nav Section Indicator */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('data-section') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach(function (sec) { sectionObserver.observe(sec); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>
