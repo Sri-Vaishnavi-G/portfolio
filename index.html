@@ -6,13 +6,10 @@
   <title>Gottumukkala Sri Vaishnavi — ECE Portfolio</title>
   <meta name="description" content="Digital portfolio of Gottumukkala Sri Vaishnavi — Electronics & Communication Engineering undergraduate focused on circuit design, embedded firmware, IoT telemetry, and real-time signal processing." />
 
-  <!-- Custom Brand Silicon Node Favicon (Replaces Default Globe) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='50%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%236D28D9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M32 14v8M32 42v8M14 32h8M42 32h8' stroke='url(%23g)' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%2314B8A6' fill-opacity='0.28'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%232DD4BF'/%3E%3C/svg%3E" />
-
-  <!-- Google Fonts: Fraunces (Hero Name Only), Plus Jakarta Sans (UI/Body), JetBrains Mono (Tags/Codes) -->
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,50,600;9..144,50,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,13 +19,12 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            name: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            canvas: '#FAF9F7',
+            canvas: '#FAF9F6',
             ink: '#181C24',
             muted: '#555E6D',
             borderLight: '#ECEAE4',
@@ -56,19 +52,12 @@
   <style>
     /* Editorial Canvas & Subtle Engineering Dot-Grid */
     body {
-      background-color: #FAF9F7;
+      background-color: #FAF9F6;
       color: #181C24;
-      background-image: radial-gradient(rgba(24, 28, 36, 0.06) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(24, 28, 36, 0.065) 1px, transparent 1px);
       background-size: 26px 26px;
       transition: background-color 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
-    }
-
-    /* Refined Optical Serif Styling Exclusively for Hero Name */
-    .hero-name-serif {
-      font-family: 'Fraunces', Georgia, serif;
-      font-variation-settings: 'SOFT' 50, 'opsz' 72;
-      letter-spacing: -0.025em;
     }
 
     html.dark body {
@@ -297,14 +286,14 @@
         <!-- Left Column -->
         <div class="lg:col-span-7 space-y-5 reveal visible">
           <div>
-            <h1 class="hero-name-serif font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-ink dark:text-white">
+            <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight text-ink dark:text-white">
               Gottumukkala Sri Vaishnavi
             </h1>
             <p class="mt-3 text-sm sm:text-base font-medium text-muted dark:text-slate-400 tracking-wide">
               Electronics &amp; Communication Engineering &nbsp;&middot;&nbsp; Hyderabad, India
             </p>
             <!-- Thin 2px Multi-Color Pastel Gradient Divider -->
-            <div class="mt-5 h-[2px] w-full rounded-full" style="background: linear-gradient(90deg, #0F766E 0%, #0284C7 50%, #6D28D9 100%);"></div>
+            <div class="mt-5 h-[2px] w-full rounded-full" style="background: linear-gradient(90deg, #0D9488 0%, #0284C7 50%, #7C3AED 100%);"></div>
           </div>
 
           <p class="text-base sm:text-[1.06rem] leading-relaxed text-muted dark:text-slate-300 max-w-2xl">
@@ -819,143 +808,149 @@
 
     <!-- =========================================================
          5. CREDENTIALS, CERTIFICATIONS & HONOURS
-            Clean 2-Column Bento Grid: Technical vs. Non-Technical
+            Part A: Technical | Part B: Non-Technical
          ========================================================= -->
     <section id="credentials" class="widescreen-wrap py-14 sm:py-16">
       <div class="mb-9 reveal">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Credentials &amp; Honours</h2>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Credentials, Certifications &amp; Honours</h2>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- PART A: TECHNICAL CERTIFICATIONS & WORKSHOPS -->
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-muted dark:text-slate-400 mb-4 reveal">Part A &mdash; Technical Certifications &amp; Workshops</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <!-- LEFT COLUMN: Technical Credentials (7 cols) -->
-        <div class="lg:col-span-7 editorial-card reveal rounded-3xl p-6 sm:p-7 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder space-y-6">
-          <div class="flex items-center gap-3 pb-4 border-b border-borderLight dark:border-darkBorder">
-            <div class="w-9 h-9 rounded-xl bg-pastel-mintBg dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-pastel-mintAccent dark:text-teal-300">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <!-- 1. Project Certifications (Mint) -->
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-mintBg/60 dark:bg-darkCard border border-teal-200/80 dark:border-darkBorder">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-pastel-mintAccent dark:text-teal-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Project Certifications</h3>
             </div>
-            <div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Technical Credentials</h3>
-              <p class="text-xs text-muted dark:text-slate-400">Project Verifications, NPTEL &amp; Industry Workshops</p>
-            </div>
+            <ul class="space-y-3">
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Li-Fi Optical Communication (PC to LCD)</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Industrial Training Project Certificate &middot; Central Institute of Tool Design (CITD), Ministry of MSME</p>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">AI-Enabled Sign-Language-to-Speech Smart Glove</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Project Certificate</p>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">2D CNC Writing Machine</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Project Certificate</p>
+              </li>
+            </ul>
           </div>
 
-          <!-- Sub-block 1: Project Certificates -->
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-pastel-mintAccent dark:text-teal-300 font-semibold mb-2.5">Project Certificates</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="p-3.5 rounded-2xl bg-pastel-mintBg/55 dark:bg-darkCanvas/60 border border-teal-200/70 dark:border-darkBorder">
-                <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">Li-Fi Optical Link</p>
-                <p class="text-[11px] text-muted dark:text-slate-400 mt-0.5">CITD &middot; Ministry of MSME</p>
+          <!-- 2. NPTEL (SWAYAM) Certifications (Sky Blue) -->
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-skyBg/60 dark:bg-darkCard border border-sky-200/80 dark:border-darkBorder">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-pastel-skyAccent dark:text-sky-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
               </div>
-              <div class="p-3.5 rounded-2xl bg-pastel-mintBg/55 dark:bg-darkCanvas/60 border border-teal-200/70 dark:border-darkBorder">
-                <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">Sign-Language Smart Glove</p>
-                <p class="text-[11px] text-muted dark:text-slate-400 mt-0.5">Project Certified</p>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-pastel-mintBg/55 dark:bg-darkCanvas/60 border border-teal-200/70 dark:border-darkBorder">
-                <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">2D CNC Writing Machine</p>
-                <p class="text-[11px] text-muted dark:text-slate-400 mt-0.5">Project Certified</p>
-              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">NPTEL (SWAYAM)</h3>
             </div>
+            <ul class="space-y-3">
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-semibold text-sm text-ink dark:text-slate-100">Digital Circuits (DC)</p>
+                  <p class="text-xs text-muted dark:text-slate-400 mt-0.5">NPTEL Online Certification</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800 whitespace-nowrap">Elite Certificate</span>
+              </li>
+              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Microprocessors and Microcontrollers (MPMC)</p>
+                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Certified &middot; NPTEL / SWAYAM</p>
+              </li>
+            </ul>
           </div>
 
-          <!-- Sub-block 2: NPTEL (SWAYAM) -->
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-pastel-skyAccent dark:text-sky-300 font-semibold mb-2.5">NPTEL (SWAYAM)</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="p-3.5 rounded-2xl bg-pastel-skyBg/60 dark:bg-darkCanvas/60 border border-sky-200/70 dark:border-darkBorder flex items-start justify-between gap-2">
-                <div>
-                  <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">Digital Circuits (DC)</p>
-                  <p class="text-[11px] text-muted dark:text-slate-400 mt-0.5">NPTEL Online Certification</p>
-                </div>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800 whitespace-nowrap">Elite</span>
+          <!-- 3. Industry Courses & Workshops (Lavender) -->
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-lavenderBg/60 dark:bg-darkCard border border-purple-200/80 dark:border-darkBorder">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-pastel-lavenderAccent dark:text-purple-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
               </div>
-              <div class="p-3.5 rounded-2xl bg-pastel-skyBg/60 dark:bg-darkCanvas/60 border border-sky-200/70 dark:border-darkBorder">
-                <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">Microprocessors &amp; Microcontrollers (MPMC)</p>
-                <p class="text-[11px] text-muted dark:text-slate-400 mt-0.5">Certified &middot; NPTEL / SWAYAM</p>
-              </div>
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Industry Courses &amp; Workshops</h3>
             </div>
+            <ul class="space-y-2.5">
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">ArcLabs</p>
+                <p class="text-xs text-muted dark:text-slate-400">AI &amp; IoT Hands-on Workshop Certificate</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">IBM SkillsBuild</p>
+                <p class="text-xs text-muted dark:text-slate-400">Generative AI &amp; CognitiveX Hackathon Certification (with SmartBridge &amp; FutureSkills Prime)</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Infosys Springboard</p>
+                <p class="text-xs text-muted dark:text-slate-400">Technical Course Certifications</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">IEEE Hands-on Workshop</p>
+                <p class="text-xs text-muted dark:text-slate-400">AI-Driven Smart IoT (Anurag University)</p>
+              </li>
+              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
+                <p class="font-semibold text-sm text-ink dark:text-slate-100">Brainovision</p>
+                <p class="text-xs text-muted dark:text-slate-400">Essential Skills Training Program (ESTP)</p>
+              </li>
+            </ul>
           </div>
 
-          <!-- Sub-block 3: Industry Courses & Workshops (Strict Order 1 -> 5) -->
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-pastel-lavenderAccent dark:text-purple-300 font-semibold mb-2.5">Industry Courses &amp; Workshops</p>
-            <ol class="space-y-2">
-              <li class="p-3 rounded-2xl bg-pastel-lavenderBg/45 dark:bg-darkCanvas/60 border border-purple-200/60 dark:border-darkBorder flex items-baseline gap-2.5">
-                <span class="font-mono text-[11px] font-semibold text-pastel-lavenderAccent dark:text-purple-300">01</span>
-                <div>
-                  <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">Infosys Springboard</p>
-                  <p class="text-[11px] text-muted dark:text-slate-400">Technical Course Certifications</p>
-                </div>
-              </li>
-              <li class="p-3 rounded-2xl bg-pastel-lavenderBg/45 dark:bg-darkCanvas/60 border border-purple-200/60 dark:border-darkBorder flex items-baseline gap-2.5">
-                <span class="font-mono text-[11px] font-semibold text-pastel-lavenderAccent dark:text-purple-300">02</span>
-                <div>
-                  <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">IEEE</p>
-                  <p class="text-[11px] text-muted dark:text-slate-400">3-Day Hands-on Workshop on AI-Driven Smart IoT</p>
-                </div>
-              </li>
-              <li class="p-3 rounded-2xl bg-pastel-lavenderBg/45 dark:bg-darkCanvas/60 border border-purple-200/60 dark:border-darkBorder flex items-baseline gap-2.5">
-                <span class="font-mono text-[11px] font-semibold text-pastel-lavenderAccent dark:text-purple-300">03</span>
-                <div>
-                  <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">ArcLabs</p>
-                  <p class="text-[11px] text-muted dark:text-slate-400">AI &amp; IoT Workshop Certificate</p>
-                </div>
-              </li>
-              <li class="p-3 rounded-2xl bg-pastel-lavenderBg/45 dark:bg-darkCanvas/60 border border-purple-200/60 dark:border-darkBorder flex items-baseline gap-2.5">
-                <span class="font-mono text-[11px] font-semibold text-pastel-lavenderAccent dark:text-purple-300">04</span>
-                <div>
-                  <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">IBM SkillsBuild</p>
-                  <p class="text-[11px] text-muted dark:text-slate-400">Generative AI &amp; CognitiveX Hackathon</p>
-                </div>
-              </li>
-              <li class="p-3 rounded-2xl bg-pastel-lavenderBg/45 dark:bg-darkCanvas/60 border border-purple-200/60 dark:border-darkBorder flex items-baseline gap-2.5">
-                <span class="font-mono text-[11px] font-semibold text-pastel-lavenderAccent dark:text-purple-300">05</span>
-                <div>
-                  <p class="font-semibold text-xs sm:text-sm text-ink dark:text-slate-100">Brainovision</p>
-                  <p class="text-[11px] text-muted dark:text-slate-400">Essential Skills Training Program (ESTP)</p>
-                </div>
-              </li>
-            </ol>
-          </div>
         </div>
+      </div>
 
-        <!-- RIGHT COLUMN: Non-Technical Honours & Leadership (5 cols) -->
-        <div class="lg:col-span-5 editorial-card reveal rounded-3xl p-6 sm:p-7 bg-pastel-peachBg/45 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder space-y-4">
-          <div class="flex items-center gap-3 pb-4 border-b border-amber-200/70 dark:border-darkBorder">
-            <div class="w-9 h-9 rounded-xl bg-white dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-pastel-peachAccent dark:text-amber-300">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-            </div>
-            <div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Non-Technical Honours &amp; Leadership</h3>
-              <p class="text-xs text-muted dark:text-slate-400">Academic Merit, NCC, TASK &amp; Campus Events</p>
-            </div>
+      <!-- PART B: NON-TECHNICAL HONOURS, MERIT & LEADERSHIP -->
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-muted dark:text-slate-400 mb-4 reveal">Part B &mdash; Non-Technical Honours, Merit &amp; Leadership</p>
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+
+          <!-- 1. Academic Merit Certificates (All 3 Diploma Years) -->
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">Academic Merit Certificates</h3>
+            <p class="text-xs font-mono text-pastel-peachAccent dark:text-amber-300 mt-0.5">All 3 Diploma Years</p>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Awarded separate Merit Certificates for each of the three years of Diploma in ECE (Year 1, Year 2, and Year 3).
+            </p>
           </div>
 
-          <ul class="space-y-3">
-            <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-              <p class="font-semibold text-sm text-ink dark:text-slate-100">Academic Merit Certificates</p>
-              <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Awarded separately across all 3 Diploma years (Years 1, 2 &amp; 3).</p>
-            </li>
-            <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-              <p class="font-semibold text-sm text-ink dark:text-slate-100">NCC Elocution</p>
-              <p class="text-xs text-muted dark:text-slate-400 mt-0.5">1st &amp; 2nd Prizes with Merit Certificates.</p>
-            </li>
-            <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-              <p class="font-semibold text-sm text-ink dark:text-slate-100">TASK Telangana</p>
-              <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Student Coordinator Certificate &amp; Participation Certificate.</p>
-            </li>
-            <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-              <p class="font-semibold text-sm text-ink dark:text-slate-100">Anchoring Certificates</p>
-              <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Institutional &amp; technical event hosting.</p>
-            </li>
-            <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-              <p class="font-semibold text-sm text-ink dark:text-slate-100">College Fest Awards</p>
-              <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Multiple prizes across PPT Presentations, Essays, and Technical Seminars.</p>
-            </li>
-          </ul>
-        </div>
+          <!-- 2. NCC — Elocution Prizes -->
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 dark:bg-darkCard border border-rose-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">NCC &mdash; Elocution Prizes</h3>
+            <p class="text-xs font-mono text-pastel-roseAccent dark:text-rose-300 mt-0.5">2 Prizes Won</p>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Won 2 Prizes in NCC Elocution competitions.
+            </p>
+          </div>
 
+          <!-- 3. TASK Telangana -->
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">TASK Telangana</h3>
+            <p class="text-xs font-mono text-pastel-peachAccent dark:text-amber-300 mt-0.5">Coordinator &amp; Participant</p>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Student Coordinator Certificate &amp; Participation Certificate from Telangana Academy for Skill and Knowledge (TASK).
+            </p>
+          </div>
+
+          <!-- 4. Anchoring Certificate -->
+          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 dark:bg-darkCard border border-rose-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">Anchoring Certificate</h3>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Official Anchoring Certificate for hosting college events and technical sessions.
+            </p>
+          </div>
+
+          <!-- 5. College Fests — PPTs, Essays & Seminars -->
+          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">College Fests &mdash; PPTs, Essays &amp; Seminars</h3>
+            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+              Multiple certificates earned across inter- and intra-college fests for Technical Paper/PPT Presentations, Essay Writing, and Seminars.
+            </p>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -1072,7 +1067,7 @@
             </div>
             <div class="min-w-0">
               <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-mintAccent transition-colors">ORCID</p>
-              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">0009-0007-4527-4100</p>
+              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">Research Profile</p>
             </div>
           </a>
 
@@ -1131,9 +1126,12 @@
         </div>
       </div>
 
-      <div class="mt-6 flex items-center justify-end">
-        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-full text-xs font-semibold bg-pastel-peachBg dark:bg-amber-900/50 text-pastel-peachAccent dark:text-amber-200 border border-amber-200 dark:border-amber-800 hover:brightness-95 transition">
-          Launch Live App &#8599;
+      <div class="mt-6 pt-4 border-t border-borderLight dark:border-darkBorder flex flex-wrap items-center justify-between gap-3">
+        <a href="https://github.com/Sri-Vaishnavi-G" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent transition-colors">
+          View Repositories on GitHub &rarr;
+        </a>
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:brightness-95 transition">
+          Live App &#8599;
         </a>
       </div>
     </div>
@@ -1183,61 +1181,48 @@
         {
           num: '[04]',
           title: 'IoT Coal Mine Safety Monitoring System',
-          problem: 'Underground mining environments face rapid build-up of toxic gases and temperature spikes that require continuous remote monitoring and instant safety alerts.',
+          problem: 'Monitoring hazardous gas buildup, ambient temperature spikes, and environmental anomalies in confined underground spaces before conditions become critical.',
           stack: ['Microcontroller / ESP', 'Gas & Env Sensors', 'IoT Telemetry', 'Alerting'],
-          architecture: 'Interfaced hazardous gas and ambient temperature sensors with a microcontroller/ESP node to continuously sample underground conditions, transmitting real-time telemetry to an IoT dashboard with automated threshold triggers.',
-          outcome: 'Validated reliable real-time hazard detection with automated alerting whenever gas or temperature readings crossed safety limits.',
+          architecture: 'Interfaced gas and environmental sensors with a Wi-Fi-enabled microcontroller node to continuously sample underground air quality and temperature, transmitting live telemetry to a dashboard with automated threshold alerting.',
+          outcome: 'Built a connected safety telemetry prototype providing continuous environmental logging and immediate hazard notifications.',
           liveUrl: ''
         },
         {
           num: '[05]',
           title: 'Li-Fi Optical Wireless Link (PC to LCD)',
-          problem: 'Transmitting digital text data reliably over visible light without RF interference, using discrete optical driver and receiver electronics.',
+          problem: 'Transmitting serial text data wirelessly across free space using visible light modulation rather than radio-frequency modules.',
           stack: ['Arduino Uno', 'IRF540 MOSFET', '3W LED', '5V Solar Panel', 'LM358', '16x2 I2C LCD'],
-          architecture: 'Built a complete PC-to-LCD visible-light communication link during industrial training at CITD (Ministry of MSME), combining an Arduino Uno R3 transmitter, IRF540 MOSFET high-current LED driver, 3W white LED, 5V solar panel photodetector, LM358 signal conditioning amplifier, and 16x2 I2C LCD receiver.',
-          outcome: 'Successfully transmitted and decoded real-time ASCII text over visible light and earned a verified CITD (Ministry of MSME) project certificate.',
+          architecture: 'Engineered the transmitter using an Arduino Uno R3 driving an IRF540 MOSFET to modulate a 3W LED with serial ASCII text from a PC. Built the optical receiver using a 5V solar panel coupled to an LM358 operational amplifier stage to recover clean logic levels for a 16x2 I2C LCD.',
+          outcome: 'Successfully demonstrated visible-light PC-to-LCD text transmission; awarded an Industrial Training Project Certificate from CITD (Ministry of MSME).',
           liveUrl: ''
         },
         {
           num: '[06]',
           title: 'AI-Enabled Sign-Language-to-Speech Smart Glove',
-          problem: 'Bridging real-time communication for speech- and hearing-impaired users through a portable wearable sensor system rather than camera-only setups.',
-          stack: ['Raspberry Pi 4B', 'MCP3208 12-bit ADC', 'ICM-20948 9-DOF IMU', 'Flex Sensors', 'Gemini API'],
-          architecture: 'Designed a wearable glove integrating five finger flex sensors read via an MCP3208 12-bit SPI ADC alongside an ICM-20948 9-DOF IMU on a Raspberry Pi 4B, feeding calibrated gesture vectors to the Gemini API for natural speech output.',
-          outcome: 'Delivered a working end-to-end gesture-to-speech prototype recognized with a verified project certificate.',
+          problem: 'Translating physical hand gestures into natural spoken audio using a self-contained wearable hardware prototype.',
+          stack: ['Raspberry Pi 4B', 'MCP3208 12-bit ADC', 'ICM-20948 9-DOF IMU', '5x Flex Sensors', 'Gemini API'],
+          architecture: 'Mounted five flex sensors along the glove fingers and read them via an MCP3208 12-bit SPI ADC alongside an ICM-20948 9-DOF IMU on a Raspberry Pi 4B. Mapped finger flexion and hand orientation data into gesture recognition and speech output powered by the Gemini API.',
+          outcome: 'Completed a working wearable assistive prototype awarded a Project Certificate.',
           liveUrl: ''
         },
         {
           num: '[07]',
           title: '2D CNC Writing Machine',
-          problem: 'Translating digital text paths into smooth, repeatable physical pen motion across a two-axis mechanical frame.',
+          problem: 'Automating precision text writing and geometric path plotting on paper using coordinated dual-axis electromechanical motion.',
           stack: ['Microcontroller', 'Stepper / Servo Kinematics', 'XY Gantry', 'Embedded C'],
-          architecture: 'Assembled an XY-axis gantry with stepper motor positioning and servo pen-lift actuation driven by microcontroller motion-control firmware to execute coordinate paths accurately on paper.',
-          outcome: 'Achieved repeatable automated character plotting and earned a verified project certificate.',
+          architecture: 'Constructed an XY-axis linear gantry driven by stepper motors with a servo-actuated pen lift mechanism, programmed in Embedded C to execute coordinate paths smoothly across the drafting surface.',
+          outcome: 'Produced repeatable automated text drawing and earned a Project Certificate.',
           liveUrl: ''
         }
       ];
 
-      /* 2. Quiet Light / Dark Theme Toggle (Defaults to Canva-Pastel Light, persisted in localStorage) */
+      /* 2. Quiet Light / Dark Theme Toggle (Defaults to Canva-Pastel Light) */
       const themeBtn = document.getElementById('theme-toggle');
       const htmlEl = document.documentElement;
 
-      try {
-        if (localStorage.getItem('portfolio-theme') === 'dark') {
-          htmlEl.classList.add('dark');
-        }
-      } catch (e) {
-        /* Ignore storage errors */
-      }
-
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
-          const isDark = htmlEl.classList.toggle('dark');
-          try {
-            localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
-          } catch (e) {
-            /* Ignore storage errors */
-          }
+          htmlEl.classList.toggle('dark');
         });
       }
 
