@@ -12,13 +12,12 @@
   <!-- Google Fonts: Bodoni Moda (Hero Name Only), Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,600;1,6..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -28,24 +27,21 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            canvas: '#FAF9F6',
-            ink: '#181C24',
-            muted: '#555E6D',
-            borderLight: '#ECEAE4',
-            darkCanvas: '#0D1117',
-            darkCard: '#161B22',
-            darkBorder: '#262C36',
+            canvas: '#FBF9F5',
+            ink: '#29272E',
+            muted: '#746F78',
+            borderLight: '#EAE4DC',
             pastel: {
-              lavenderBg: '#F3EEFF',
-              lavenderAccent: '#7C3AED',
-              mintBg: '#ECFDF5',
-              mintAccent: '#0D9488',
-              skyBg: '#EFF6FF',
-              skyAccent: '#0284C7',
-              peachBg: '#FFF7ED',
-              peachAccent: '#D97706',
-              roseBg: '#FFF1F2',
-              roseAccent: '#E11D48',
+              lavenderBg: '#F0EAF6',
+              lavenderAccent: '#88769F',
+              mintBg: '#EAF2EC',
+              mintAccent: '#789889',
+              skyBg: '#EAF0F3',
+              skyAccent: '#7E9AA8',
+              peachBg: '#F6EDE2',
+              peachAccent: '#B18868',
+              roseBg: '#F5EAEB',
+              roseAccent: '#B47F89',
             }
           }
         }
@@ -54,20 +50,15 @@
   </script>
 
   <style>
+    :root { color-scheme: light; }
     /* Editorial Canvas & Subtle Engineering Dot-Grid */
     body {
-      background-color: #FAF9F6;
-      color: #181C24;
+      background-color: #FBF9F5;
+      color: #29272E;
       background-image: radial-gradient(rgba(24, 28, 36, 0.065) 1px, transparent 1px);
       background-size: 26px 26px;
       transition: background-color 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
-    }
-
-    html.dark body {
-      background-color: #0D1117;
-      color: #E6EDF3;
-      background-image: radial-gradient(rgba(230, 237, 243, 0.06) 1px, transparent 1px);
     }
 
     /* High-Contrast Editorial Didone Typography Strictly for Hero Name */
@@ -96,12 +87,6 @@
       transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    html.dark .nav-pill {
-      background: rgba(22, 27, 34, 0.85);
-      border-color: #262C36;
-      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
-    }
-
     .nav-link {
       transition: color 0.2s ease, background-color 0.2s ease;
     }
@@ -110,11 +95,6 @@
       background-color: #F3EEFF;
       color: #7C3AED;
       font-weight: 600;
-    }
-
-    html.dark .nav-link.active {
-      background-color: rgba(124, 58, 237, 0.2);
-      color: #C4B5FD;
     }
 
     /* Card Elevation & Hover */
@@ -130,10 +110,6 @@
       box-shadow: 0 18px 34px -18px rgba(24, 28, 36, 0.12);
     }
 
-    html.dark .editorial-card:hover {
-      box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.6);
-    }
-
     /* GitHub-Style Code Pills */
     .code-pill {
       font-family: 'JetBrains Mono', monospace;
@@ -141,18 +117,12 @@
       line-height: 1.25;
       padding: 0.28rem 0.62rem;
       border-radius: 0.5rem;
-      background-color: #F6F5F1;
-      border: 1px solid #E6E3DC;
-      color: #24292F;
+      background-color: #F6F2ED;
+      border: 1px solid #E8E0D8;
+      color: #766E76;
       display: inline-block;
       white-space: nowrap;
       transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-    }
-
-    html.dark .code-pill {
-      background-color: #21262D;
-      border-color: #30363D;
-      color: #E6EDF3;
     }
 
     /* Gentle Fade-Up Scroll Reveal */
@@ -254,36 +224,1094 @@
     #copy-toast {
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
+
+    /* === Original pastel colors restored for Education and Contact === */
+    html:not(.dark) body #education .editorial-card {
+      background-color: #FFFFFF !important;
+      border-color: #ECEAE4 !important;
+    }
+    html:not(.dark) body #education .grid > .editorial-card:nth-child(1) > .absolute {
+      background-color: #0D9488 !important;
+    }
+    html:not(.dark) body #education .grid > .editorial-card:nth-child(2) > .absolute {
+      background-color: #0284C7 !important;
+    }
+    html:not(.dark) body #education .grid > .editorial-card:nth-child(3) > .absolute {
+      background-color: #7C3AED !important;
+    }
+    html:not(.dark) body #education .grid > .editorial-card:nth-child(1) > span { color: #0D9488 !important; }
+    html:not(.dark) body #education .grid > .editorial-card:nth-child(2) > span { color: #0284C7 !important; }
+    html:not(.dark) body #education .grid > .editorial-card:nth-child(3) > span { color: #7C3AED !important; }
+    html:not(.dark) body #education .code-pill {
+      background-color: #F6F5F1 !important;
+      border-color: #E6E3DC !important;
+      color: #24292F !important;
+    }
+
+    html:not(.dark) body #contact > div {
+      background: linear-gradient(135deg, rgba(243,238,255,.75) 0%, #FFFFFF 48%, rgba(236,253,245,.70) 100%) !important;
+      border-color: #ECEAE4 !important;
+    }
+    html body #contact > div::after { content: none !important; display: none !important; }
+    html:not(.dark) body #contact .editorial-card {
+      background: #FFFFFF !important;
+      border-color: #ECEAE4 !important;
+    }
+    html:not(.dark) body #contact .mt-8 > a:nth-child(1) > div:first-child {
+      background-color: #FFF1F2 !important; color: #E11D48 !important;
+    }
+    html:not(.dark) body #contact .mt-8 > a:nth-child(2) > div:first-child {
+      background-color: #EFF6FF !important; color: #0284C7 !important;
+    }
+    html:not(.dark) body #contact .mt-8 > a:nth-child(3) > div:first-child {
+      background-color: #F3EEFF !important; color: #7C3AED !important;
+    }
+    html:not(.dark) body #contact .mt-8 > a:nth-child(4) > div:first-child {
+      background-color: #ECFDF5 !important; color: #0D9488 !important;
+    }
+    html:not(.dark) body #contact .mt-8 > a:nth-child(5) > div:first-child {
+      background-color: #FFF7ED !important; color: #D97706 !important;
+    }
+    html:not(.dark) body #contact #copy-email-btn {
+      background-color: #F3EEFF !important; color: #7C3AED !important;
+    }
+
+    /* With the circled side illustration removed, let the hero typography breathe. */
+    html body #hero .hero-copy {
+      width: 100%;
+      max-width: 1000px;
+    }
+    html body #hero .hero-thesis { max-width: 760px; }
+    html body #hero .hero-description { max-width: 760px; }
   </style>
+
+  <style id="screenshot-inspired-sitewide-typography">
+    :root {
+      --editorial-ink: #29272E;
+      --editorial-muted: #746F78;
+      --editorial-lavender: #88769F;
+      --editorial-line: #EAE4DC;
+      --editorial-canvas: #FBF9F5;
+      --editorial-ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* The entire page uses Inter by default, including controls and navigation. */
+    html body,
+    html body button,
+    html body input,
+    html body textarea,
+    html body select,
+    html body a,
+    html body label {
+      font-family: 'Inter', sans-serif !important;
+      letter-spacing: -0.012em;
+    }
+    html body { color: var(--editorial-ink); }
+    /* All display headings use the same Space Grotesk treatment as the reference. */
+    html body h2,
+    html body h3,
+    html body h4:not(.font-mono),
+    html body h5,
+    html body h6,
+    html body .font-display {
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-optical-sizing: auto;
+      letter-spacing: -0.035em;
+    }
+
+    /* Oversized Bodoni name, split across two lines with the italic lavender accent. */
+    html body h1.hero-name {
+      margin: 0 !important;
+      max-width: 760px;
+      color: var(--editorial-ink) !important;
+      font-family: 'Bodoni Moda', serif !important;
+      font-size: clamp(3.2rem, 6.1vw, 5.7rem) !important;
+      font-weight: 700 !important;
+      font-optical-sizing: auto;
+      line-height: .98 !important;
+      letter-spacing: -.065em !important;
+    }
+    html body .hero-name em {
+      color: var(--editorial-lavender) !important;
+      font-family: 'Bodoni Moda', serif !important;
+      font-style: italic !important;
+      font-weight: 600 !important;
+    }
+
+    /* Small uppercase mono eyebrows used above the hero and every major section. */
+    html body .eyebrow,
+    html body .section-kicker {
+      display: block;
+      margin: 0 0 15px;
+      color: #948B92;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 10px !important;
+      font-weight: 600 !important;
+      line-height: 1.5 !important;
+      letter-spacing: .17em !important;
+      text-transform: uppercase;
+    }
+    html body .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #91AD9B;
+      box-shadow: 0 0 0 5px #EAF2EC;
+    }
+
+    /* The bold sentence under the name is the hero's second typographic level. */
+    html body .hero-thesis {
+      max-width: 640px;
+      margin: 25px 0 13px;
+      color: #39343D;
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-size: clamp(1.35rem, 2.25vw, 1.9rem) !important;
+      font-weight: 600 !important;
+      line-height: 1.28 !important;
+      letter-spacing: -.045em !important;
+    }
+    html body .hero-thesis span {
+      position: relative;
+      z-index: 0;
+      white-space: nowrap;
+    }
+    html body .hero-thesis span:first-child::after,
+    html body .hero-thesis span:last-child::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: -3px;
+      right: -3px;
+      bottom: 1px;
+      height: 42%;
+      border-radius: 5px;
+      background: #E8E0F0;
+    }
+    html body .hero-thesis span:last-child::after { background: #E3EEE6; }
+
+    html body .hero-description {
+      max-width: 620px;
+      margin: 0;
+      color: var(--editorial-muted);
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 400 !important;
+      line-height: 1.85 !important;
+      letter-spacing: -.012em !important;
+    }
+    html body .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      color: #8A838B;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 10px !important;
+      font-weight: 500 !important;
+      line-height: 1.5 !important;
+      letter-spacing: .025em !important;
+    }
+    html body .meta-pin { display: inline-flex; align-items: center; gap: 6px; }
+    html body .meta-pin > span { color: #9C8AAD; font-size: 15px; }
+    html body .meta-divider { width: 3px; height: 3px; border-radius: 50%; background: #C7BFC6; }
+
+    /* Hero actions use the same compact, confident button typography as the reference. */
+    html body .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 27px; }
+    html body .button-primary,
+    html body .button-secondary {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 0 19px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 650 !important;
+      letter-spacing: -.01em !important;
+      transition: transform .22s var(--editorial-ease), box-shadow .22s var(--editorial-ease), background .22s ease;
+    }
+    html body .button-primary { background: #302C34; color: #fff !important; box-shadow: 0 9px 20px rgba(41,39,46,.13); }
+    html body .button-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 25px rgba(41,39,46,.18); background: #514A58; }
+    html body .button-secondary { border: 1px solid #E5DED6; background: rgba(255,255,255,.55); color: #514B54 !important; }
+    html body .button-secondary:hover { transform: translateY(-3px); background: #fff; }
+    html body .hero-footnote {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 27px;
+      color: #A39AA0;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 10px !important;
+      font-weight: 500 !important;
+      letter-spacing: .04em !important;
+    }
+    .footnote-line { width: 25px; height: 1px; background: #C7B6D5; }
+
+    /* Section headings mirror the large, tightly tracked editorial titles. */
+    html body h2.section-title {
+      margin: 0 !important;
+      color: var(--editorial-ink) !important;
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-size: clamp(2rem, 3.5vw, 2.9rem) !important;
+      font-weight: 600 !important;
+      line-height: 1.06 !important;
+      letter-spacing: -.06em !important;
+    }
+    html body .title-period { color: #B49EC5; }
+    html body .section-description {
+      margin: 10px 0 0;
+      color: #89818A;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 13px !important;
+      line-height: 1.7 !important;
+    }
+
+    /* Consistent font hierarchy for project cards, credentials, education and modals. */
+    html body #work article h3,
+    html body #credentials h3,
+    html body #education h3 {
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-size: 17px !important;
+      font-weight: 600 !important;
+      line-height: 1.35 !important;
+      letter-spacing: -.025em !important;
+    }
+    html body #tech-stack h3 { font-size: 14px !important; font-weight: 600 !important; letter-spacing: -.015em !important; }
+    html body .font-mono,
+    html body .font-mono *,
+    html body .code-pill {
+      font-family: 'JetBrains Mono', monospace !important;
+      letter-spacing: -.01em;
+    }
+    html body .code-pill {
+      font-size: 10px !important;
+      line-height: 1.35 !important;
+      border-radius: 8px;
+      background: #F6F2ED;
+      border-color: #E8E0D8;
+      color: #766E76;
+    }
+    html body .nav-link {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      letter-spacing: -.015em !important;
+    }
+
+    html body footer { color: #9A9299 !important; }
+    html body #case-modal h2,
+    html body #case-modal h3 { font-family: 'Space Grotesk', sans-serif !important; letter-spacing: -.04em !important; }
+    html body #case-modal h4 { font-family: 'JetBrains Mono', monospace !important; }
+    html body #copy-toast { border-radius: 13px !important; }
+    html body a:focus-visible,
+    html body button:focus-visible { outline: 3px solid #B9A8C9; outline-offset: 3px; }
+
+    @media (max-width: 800px) {
+      html body .hero-name { font-size: clamp(3rem, 9vw, 4.5rem) !important; }
+      html body #hero .lg\:col-span-5 > div { transform: none; }
+    }
+    @media (max-width: 520px) {
+      html body .hero-name { font-size: clamp(2.7rem, 13vw, 4.1rem) !important; }
+      html body .hero-thesis { font-size: 1.35rem !important; }
+      html body .hero-description { font-size: 13px !important; }
+      html body .hero-meta-row { font-size: 9px !important; }
+      html body .section-kicker { font-size: 9px !important; }
+      html body .contact-title { font-size: clamp(2.1rem, 10vw, 2.8rem) !important; }
+    }
+  </style>
+
+
+  <style id="requested-work-education-contact-fixes">
+    /* Work heading: the section is simply called Work. */
+    #work .section-title { text-transform: none; }
+
+    /* Restore the original Education palette: mint, sky blue, lavender. */
+    #education .education-card {
+      background: #FFFFFF !important;
+      border: 1px solid #ECEAE4 !important;
+      box-shadow: 0 1px 2px rgba(24, 28, 36, .025);
+    }
+    #education .education-card--mint > .absolute { background: #0D9488 !important; height: 4px !important; }
+    #education .education-card--sky > .absolute { background: #0284C7 !important; height: 4px !important; }
+    #education .education-card--lavender > .absolute { background: #7C3AED !important; height: 4px !important; }
+    #education .education-card--mint > span { color: #0D9488 !important; }
+    #education .education-card--sky > span { color: #0284C7 !important; }
+    #education .education-card--lavender > span { color: #7C3AED !important; }
+    #education .education-card .code-pill {
+      background: #F6F5F1 !important;
+      border-color: #E6E3DC !important;
+      color: #24292F !important;
+    }
+
+  </style>
+
+  <style id="contact-pinned-reference-exact">
+    /* One clean, authoritative recreation of the complete pinned Contact panel. */
+    #contact {
+      padding-top: 42px !important;
+      padding-bottom: 42px !important;
+    }
+
+    #contact > .contact-panel {
+      position: relative !important;
+      isolation: isolate !important;
+      display: block !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      padding: 60px 58px 59px !important;
+      border: 1px solid #E6DEE8 !important;
+      border-radius: 29px !important;
+      background:
+        radial-gradient(ellipse at 3% 10%, rgba(221, 207, 239, .42) 0%, rgba(221, 207, 239, 0) 43%),
+        radial-gradient(ellipse at 98% 18%, rgba(215, 235, 220, .48) 0%, rgba(215, 235, 220, 0) 46%),
+        linear-gradient(108deg, #F2EDF6 0%, #FCFAF7 49%, #EFF5F0 100%) !important;
+      box-shadow: 0 12px 38px rgba(67, 55, 66, .035) !important;
+    }
+
+    /* No pseudo-element decoration: the reference asterisk is this real SVG child. */
+    #contact > .contact-panel::before,
+    #contact > .contact-panel::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    #contact > .contact-panel > .contact-star {
+      position: absolute !important;
+      z-index: 0 !important;
+      display: block !important;
+      /* Exact eight-spoke silhouette extracted from the user's pinned reference. */
+      top: 0 !important;
+      right: 35% !important;
+      width: 185px !important;
+      height: auto !important;
+      display: block !important;
+      object-fit: contain !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      opacity: 1 !important;
+      pointer-events: none !important;
+      user-select: none !important;
+      transform: none !important;
+    }
+
+    #contact > .contact-panel > .contact-top-row,
+    #contact > .contact-panel > .contact-link-grid {
+      position: relative !important;
+      z-index: 1 !important;
+    }
+
+    #contact > .contact-panel > .contact-top-row {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      column-gap: 64px !important;
+      row-gap: 24px !important;
+      width: 100% !important;
+    }
+
+    #contact .contact-intro {
+      max-width: 660px !important;
+      min-width: 0 !important;
+    }
+
+    #contact .contact-eyebrow {
+      display: block !important;
+      margin: 0 0 17px !important;
+      color: #908895 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 9px !important;
+      font-weight: 500 !important;
+      line-height: 1.55 !important;
+      letter-spacing: .20em !important;
+      text-transform: uppercase !important;
+    }
+
+    #contact .contact-title {
+      margin: 0 !important;
+      color: #29272E !important;
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-size: 49px !important;
+      font-weight: 600 !important;
+      line-height: 1.03 !important;
+      letter-spacing: -.065em !important;
+    }
+
+    #contact .contact-title em {
+      color: #88769F !important;
+      font-family: 'Bodoni Moda', serif !important;
+      font-size: 1.02em !important;
+      font-weight: 600 !important;
+      font-style: italic !important;
+      line-height: 1.02 !important;
+      letter-spacing: -.045em !important;
+    }
+
+    #contact .contact-description {
+      max-width: 650px !important;
+      margin: 13px 0 0 !important;
+      color: #89818A !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      line-height: 1.72 !important;
+      letter-spacing: -.012em !important;
+    }
+
+    #contact .contact-email-pill {
+      display: inline-flex !important;
+      box-sizing: border-box !important;
+      height: 49px !important;
+      align-items: center !important;
+      justify-self: end !important;
+      align-self: center !important;
+      gap: 9px !important;
+      min-height: 49px !important;
+      max-width: 100% !important;
+      padding: 7px 8px 7px 18px !important;
+      border: 1px solid #17171C !important;
+      border-radius: 999px !important;
+      background: #17171C !important;
+      box-shadow: 0 6px 18px rgba(24, 22, 30, .13) !important;
+      white-space: nowrap !important;
+    }
+
+    #contact .contact-email-pill a {
+      color: #FFFFFF !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: -.015em !important;
+      text-decoration: none !important;
+    }
+
+    #contact .contact-email-pill a:hover { color: #DDD6FE !important; }
+
+    #contact #copy-email-btn {
+      box-sizing: border-box !important;
+      width: auto !important;
+      height: 33px !important;
+      min-height: 33px !important;
+      padding: 0 13px !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: #7C3AED !important;
+      color: #FFFFFF !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 650 !important;
+      box-shadow: none !important;
+    }
+
+    #contact #copy-email-btn:hover {
+      background: #6D32D0 !important;
+      filter: none !important;
+    }
+
+    #contact .contact-link-grid {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      margin-top: 34px !important;
+    }
+
+    #contact .contact-link-card {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      box-sizing: border-box !important;
+      min-width: 0 !important;
+      min-height: 70px !important;
+      padding: 12px !important;
+      border: 1px solid rgba(229, 221, 233, .92) !important;
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, .82) !important;
+      box-shadow: 0 4px 14px rgba(67, 55, 66, .035) !important;
+      text-decoration: none !important;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease !important;
+    }
+
+    #contact .contact-link-card:hover {
+      transform: translateY(-2px) !important;
+      background: #FFFFFF !important;
+      box-shadow: 0 9px 20px rgba(67, 55, 66, .075) !important;
+    }
+
+    #contact .contact-link-card > div:first-child {
+      display: flex !important;
+      flex: 0 0 39px !important;
+      width: 39px !important;
+      height: 39px !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 11px !important;
+    }
+
+    #contact .contact-link-card:nth-child(1) > div:first-child { background: #F5E8EB !important; color: #B47F89 !important; }
+    #contact .contact-link-card:nth-child(2) > div:first-child { background: #EAF0F3 !important; color: #7E9AA8 !important; }
+    #contact .contact-link-card:nth-child(3) > div:first-child { background: #F0EAF6 !important; color: #88769F !important; }
+    #contact .contact-link-card:nth-child(4) > div:first-child { background: #EAF2EC !important; color: #789889 !important; }
+    #contact .contact-link-card:nth-child(5) > div:first-child { background: #F6EDE2 !important; color: #B18868 !important; }
+
+    #contact .contact-link-card > div:nth-child(2) {
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+    }
+
+    /* The reference shows one centered mono handle per card, not a two-line title. */
+    #contact .contact-link-card p:first-child { display: none !important; }
+    #contact .contact-link-card p:last-child {
+      display: block !important;
+      width: 100% !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      color: #9A929D !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 10px !important;
+      font-weight: 400 !important;
+      line-height: 1.45 !important;
+      letter-spacing: -.02em !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+
+    @media (max-width: 1000px) {
+      #contact .contact-desktop-break { display: none !important; }
+      #contact > .contact-panel { padding: 42px 36px !important; }
+      #contact > .contact-panel > .contact-top-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 24px !important;
+      }
+      #contact .contact-email-pill { justify-self: start !important; }
+      #contact .contact-link-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      #contact > .contact-panel > .contact-star { right: 8% !important; top: 0 !important; width: 155px !important; }
+    }
+
+    @media (max-width: 640px) {
+      #contact { padding-top: 26px !important; padding-bottom: 26px !important; }
+      #contact > .contact-panel { padding: 30px 22px !important; border-radius: 22px !important; }
+      #contact .contact-title { font-size: clamp(34px, 9vw, 45px) !important; }
+      #contact .contact-description { font-size: 13px !important; }
+      #contact .contact-email-pill { gap: 6px !important; padding-left: 11px !important; }
+      #contact .contact-email-pill a { font-size: 10px !important; }
+      #contact .contact-link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; margin-top: 26px !important; }
+      #contact .contact-link-card { min-height: 62px !important; padding: 9px !important; gap: 8px !important; }
+      #contact .contact-link-card > div:first-child { flex-basis: 33px !important; width: 33px !important; height: 33px !important; }
+      #contact .contact-link-card p:last-child { font-size: 9px !important; }
+      #contact > .contact-panel > .contact-star { width: 120px !important; height: auto !important; right: 4% !important; top: 0 !important; }
+    }
+  </style>
+
+
+  <style id="tech-education-credentials-visual-upgrade">
+    /* Tech Stack: light-theme translation of the supplied category-filter reference. */
+    #tech-stack .tech-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 2px 1px 8px;
+      margin: 0 0 20px;
+      scrollbar-width: thin;
+      scrollbar-color: #D8CFDF transparent;
+    }
+    #tech-stack .tech-filter {
+      flex: 0 0 auto;
+      border: 1px solid #E6E0E8;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      color: #756F79;
+      padding: 9px 17px;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 11px !important;
+      line-height: 1.2;
+      letter-spacing: .01em !important;
+      transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    #tech-stack .tech-filter:hover { border-color: #CDBDDA; color: #655476; transform: translateY(-1px); }
+    #tech-stack .tech-filter.is-active {
+      color: #332C3A;
+      border-color: transparent;
+      background: linear-gradient(110deg, #E7DDF3 0%, #DCECF2 100%);
+      box-shadow: 0 5px 13px rgba(135,115,154,.12);
+      font-weight: 600;
+    }
+    #tech-stack .tech-rows-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+    #tech-stack .tech-row-card {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 17px 20px;
+      border: 1px solid #E9E4E0;
+      border-radius: 16px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 5px 18px rgba(54,45,60,.025);
+      transition: transform .22s cubic-bezier(.22,1,.36,1), border-color .22s ease, box-shadow .22s ease;
+    }
+    #tech-stack .tech-row-card:hover {
+      transform: translateY(-2px);
+      border-color: #D9D0DF;
+      box-shadow: 0 12px 25px rgba(54,45,60,.07);
+    }
+    #tech-stack .tech-row-card[hidden] { display: none !important; }
+    #tech-stack .tech-row-name {
+      min-width: 0;
+      color: #39343D;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 650 !important;
+      line-height: 1.45;
+      letter-spacing: -.025em !important;
+    }
+    #tech-stack .tech-row-tag {
+      flex: 0 0 auto;
+      max-width: 105px;
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 9px !important;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: .015em !important;
+    }
+    #tech-stack .tech-tag--lavender { color: #88769F; }
+    #tech-stack .tech-tag--mint { color: #0D9488; }
+    #tech-stack .tech-tag--sky { color: #0284C7; }
+    #tech-stack .tech-tag--peach { color: #B18868; }
+    #tech-stack .tech-tag--rose { color: #B47F89; }
+    #tech-stack .tech-empty-state { color: #89818A; font-size: 13px; padding: 18px 0; }
+
+    /* Work: the existing custom SVG illustrations get quiet, descriptive captions. */
+    #work .project-visual-shell { position: relative; overflow: hidden; }
+    #work .project-visual-label {
+      position: absolute;
+      z-index: 2;
+      top: 12px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 7px;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(8px);
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 8px !important;
+      font-weight: 600;
+      letter-spacing: .09em !important;
+      line-height: 1.2;
+    }
+    #work .project-label--lavender { color: #88769F; }
+    #work .project-label--peach { color: #B18868; }
+    #work .project-label--sky { color: #7E9AA8; }
+    #work .project-label--rose { color: #B47F89; }
+    #work .project-label--mint { color: #789889; }
+
+    /* Credentials: quick visual summary, then the existing complete evidence/cards. */
+    #credentials .credential-metrics {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 34px;
+    }
+    #credentials .credential-metric {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      padding: 14px 16px;
+      border: 1px solid #EAE4DC;
+      border-radius: 15px;
+      background: #FFFFFF;
+    }
+    #credentials .credential-metric strong {
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+    #credentials .credential-metric span {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 8px;
+      line-height: 1.5;
+      letter-spacing: .08em;
+      color: #817983;
+    }
+    #credentials .metric--mint strong { color: #0D9488; }
+    #credentials .metric--sky strong { color: #0284C7; }
+    #credentials .metric--lavender strong { color: #7C3AED; }
+    #credentials .metric--peach strong { color: #B18868; }
+    #credentials .metric--rose strong { color: #B47F89; }
+    #credentials .editorial-card { box-shadow: 0 7px 24px rgba(54,45,60,.035); }
+    #credentials .editorial-card:hover { box-shadow: 0 15px 30px rgba(54,45,60,.075); }
+
+    /* Education: a connected, three-stage study-to-industry pathway. */
+    #education .education-journey { position: relative; }
+    #education .education-journey-track {
+      position: absolute;
+      z-index: 0;
+      top: 44px;
+      left: 16.5%;
+      right: 16.5%;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0D9488 0%, #0284C7 52%, #7C3AED 100%);
+      opacity: .28;
+    }
+    #education .education-journey-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    #education .education-step {
+      position: relative;
+      min-height: 270px;
+      padding: 22px 22px 18px;
+      overflow: hidden;
+      border: 1px solid #EAE4DC;
+      border-radius: 22px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 8px 26px rgba(54,45,60,.035);
+      transition: transform .24s cubic-bezier(.22,1,.36,1), box-shadow .24s ease;
+    }
+    #education .education-step:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(54,45,60,.08); }
+    #education .education-step::after {
+      content: '';
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      right: -78px;
+      bottom: -82px;
+      border-radius: 50%;
+      opacity: .45;
+      pointer-events: none;
+    }
+    #education .education-step--mint::after { background: radial-gradient(circle, #D9EEE7 0%, transparent 70%); }
+    #education .education-step--sky::after { background: radial-gradient(circle, #DCECF3 0%, transparent 70%); }
+    #education .education-step--lavender::after { background: radial-gradient(circle, #E9E0F2 0%, transparent 70%); }
+    #education .education-step-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    #education .education-step-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 14px;
+      background: #FFFFFF;
+    }
+    #education .education-step-icon svg { width: 22px; height: 22px; }
+    #education .education-step--mint .education-step-icon { color: #0D9488; background: #ECFDF5; border-color: #C5E9DF; }
+    #education .education-step--sky .education-step-icon { color: #0284C7; background: #EFF6FF; border-color: #D0E4F4; }
+    #education .education-step--lavender .education-step-icon { color: #7C3AED; background: #F3EEFF; border-color: #E2D6F7; }
+    #education .education-step-status {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #F7F5F2;
+      color: #817983;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    #education .education-step-kicker {
+      margin: 0 0 8px;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    #education .education-step--mint .education-step-kicker { color: #0D9488; }
+    #education .education-step--sky .education-step-kicker { color: #0284C7; }
+    #education .education-step--lavender .education-step-kicker { color: #7C3AED; }
+    #education .education-step h3 {
+      margin: 0;
+      color: #29272E;
+      font-family: 'Space Grotesk', sans-serif !important;
+      font-size: 17px !important;
+      font-weight: 600 !important;
+      line-height: 1.35;
+      letter-spacing: -.035em !important;
+    }
+    #education .education-step-location { margin: 9px 0 0; color: #817983; font-size: 12px; line-height: 1.5; }
+    #education .education-step-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    #education .education-step-skills .code-pill { font-size: 9px; }
+    #education .education-step-foot {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+      padding-top: 13px;
+      border-top: 1px solid #EFEAE5;
+      color: #928B93;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 9px;
+      letter-spacing: .015em;
+    }
+    #education .education-dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; }
+    #education .education-step--mint .education-dot { background: #0D9488; }
+    #education .education-step--sky .education-dot { background: #0284C7; }
+    #education .education-step--lavender .education-dot { background: #7C3AED; }
+
+    /* Restore each social link's original signature pastel, not a shared tint. */
+    html:not(.dark) body #contact .contact-link-card:nth-child(1) > div:first-child { background: #FFF1F2 !important; color: #E11D48 !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(2) > div:first-child { background: #EFF6FF !important; color: #0284C7 !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(3) > div:first-child { background: #F3EEFF !important; color: #7C3AED !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(4) > div:first-child { background: #ECFDF5 !important; color: #0D9488 !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(5) > div:first-child { background: #FFF7ED !important; color: #D97706 !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(1) p:first-of-type { color: #E11D48 !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(2) p:first-of-type { color: #0284C7 !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(3) p:first-of-type { color: #7C3AED !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(4) p:first-of-type { color: #0D9488 !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(5) p:first-of-type { color: #D97706 !important; }
+
+    @media (max-width: 900px) {
+      #credentials .credential-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #education .education-journey-track { left: 16%; right: 16%; }
+      #education .education-journey-grid { gap: 12px; }
+      #education .education-step { padding: 18px; }
+    }
+    @media (max-width: 680px) {
+      #tech-stack .tech-rows-grid { grid-template-columns: 1fr; }
+      #tech-stack .tech-row-card { min-height: 66px; padding: 14px 15px; gap: 12px; }
+      #tech-stack .tech-row-name { font-size: 13px !important; }
+      #tech-stack .tech-row-tag { font-size: 8px !important; }
+      #credentials .credential-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #credentials .credential-metric:last-child { grid-column: 1 / -1; }
+      #education .education-journey-track { display: none; }
+      #education .education-journey-grid { grid-template-columns: 1fr; gap: 12px; }
+      #education .education-step { min-height: 0; }
+      #education .education-step-top { margin-bottom: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #tech-stack .tech-filter, #tech-stack .tech-row-card,
+      #education .education-step { transition: none !important; }
+    }
+  </style>
+
+
+  <style id="contact-link-colour-and-cursor-smudge-polish">
+    /* Contact cards: match the brighter, original signature pastel treatments. */
+    #contact .contact-link-card {
+      min-height: 82px !important;
+      padding: 13px 16px !important;
+      gap: 13px !important;
+      background: rgba(255,255,255,.92) !important;
+      border-color: #E8E3E8 !important;
+    }
+    #contact .contact-link-card > div:first-child {
+      flex: 0 0 42px !important;
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 12px !important;
+    }
+    #contact .contact-link-card:nth-child(1) > div:first-child {
+      background: #FFF1F2 !important; color: #E11D48 !important;
+    }
+    #contact .contact-link-card:nth-child(2) > div:first-child {
+      background: #EFF6FF !important; color: #0284C7 !important;
+    }
+    #contact .contact-link-card:nth-child(3) > div:first-child {
+      background: #F3EEFF !important; color: #7C3AED !important;
+    }
+    #contact .contact-link-card:nth-child(4) > div:first-child {
+      background: #ECFDF5 !important; color: #0D9488 !important;
+    }
+    #contact .contact-link-card:nth-child(5) > div:first-child {
+      background: #FFF7ED !important; color: #D97706 !important;
+    }
+    /* Show both the platform name and its handle, as in the supplied reference. */
+    #contact .contact-link-card p:first-child {
+      display: block !important;
+      margin: 0 0 3px !important;
+      color: #29272E !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 650 !important;
+      line-height: 1.25 !important;
+      letter-spacing: -.01em !important;
+      white-space: nowrap !important;
+    }
+    #contact .contact-link-card p:last-child {
+      display: block !important;
+      margin: 0 !important;
+      color: #6F6A73 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 10.5px !important;
+      font-weight: 400 !important;
+      line-height: 1.35 !important;
+      letter-spacing: -.025em !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    html:not(.dark) body #contact .contact-link-card:nth-child(1) p:first-child { color: #29272E !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(2) p:first-child { color: #29272E !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(3) p:first-child { color: #29272E !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(4) p:first-child { color: #29272E !important; }
+    html:not(.dark) body #contact .contact-link-card:nth-child(5) p:first-child { color: #29272E !important; }
+
+    @media (max-width: 640px) {
+      #contact .contact-link-card {
+        min-height: 68px !important;
+        padding: 9px 10px !important;
+        gap: 9px !important;
+      }
+      #contact .contact-link-card > div:first-child {
+        flex-basis: 35px !important;
+        width: 35px !important;
+        height: 35px !important;
+      }
+      #contact .contact-link-card p:first-child { font-size: 11px !important; }
+      #contact .contact-link-card p:last-child { font-size: 9px !important; }
+    }
+
+    /* Soft mint/sea-glass cursor glow, inspired by the friend's portfolio reference. */
+    #cursor-mint-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 0;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      background:
+        radial-gradient(circle at 48% 48%, rgba(110, 231, 183, .19) 0%, rgba(110, 231, 183, .12) 23%, rgba(167, 243, 208, .075) 43%, transparent 70%),
+        radial-gradient(circle at 58% 42%, rgba(94, 234, 212, .11) 0%, rgba(153, 246, 228, .065) 38%, transparent 72%);
+      filter: blur(27px);
+      mix-blend-mode: multiply;
+      transition: transform 210ms cubic-bezier(.18,.72,.25,1), opacity 320ms ease;
+      will-change: transform, opacity;
+    }
+    #cursor-mint-glow.is-visible { opacity: 1; }
+    main, footer { position: relative; z-index: 1; }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #cursor-mint-glow { display: none !important; }
+    }
+  </style>
+
+
+  <style id="pastel-hover-border-highlights">
+    /* Subtle, darker-pastel edge highlight for the card currently under the pointer. */
+    html body .editorial-card,
+    html body .tech-row-card,
+    html body .credential-metric,
+    html body .education-step {
+      transition-property: border-color, box-shadow, transform, background-color !important;
+      transition-duration: 220ms !important;
+      transition-timing-function: cubic-bezier(.22, 1, .36, 1) !important;
+    }
+
+    /* Gentle lavender is the fallback for any portfolio card without its own accent. */
+    html body .editorial-card:hover,
+    html body .tech-row-card:hover,
+    html body .credential-metric:hover {
+      border-color: #B9A7CA !important;
+      box-shadow: 0 0 0 1px rgba(185, 167, 202, .16), 0 10px 25px rgba(91, 72, 112, .065) !important;
+    }
+
+    /* Project cards: border colour follows each project's existing pastel illustration. */
+    html body #work .grid > article:nth-child(1):hover { border-color: #B9A4D0 !important; box-shadow: 0 0 0 1px rgba(185,164,208,.18), 0 12px 26px rgba(124,58,237,.055) !important; }
+    html body #work .grid > article:nth-child(2):hover { border-color: #D7B18D !important; box-shadow: 0 0 0 1px rgba(215,177,141,.18), 0 12px 26px rgba(185,136,92,.055) !important; }
+    html body #work .grid > article:nth-child(3):hover { border-color: #9DBDCE !important; box-shadow: 0 0 0 1px rgba(157,189,206,.2), 0 12px 26px rgba(65,130,165,.055) !important; }
+    html body #work .grid > article:nth-child(4):hover { border-color: #D5A6AE !important; box-shadow: 0 0 0 1px rgba(213,166,174,.2), 0 12px 26px rgba(177,105,120,.05) !important; }
+    html body #work .grid > article:nth-child(5):hover { border-color: #B9A4D0 !important; box-shadow: 0 0 0 1px rgba(185,164,208,.18), 0 12px 26px rgba(124,58,237,.055) !important; }
+    html body #work .grid > article:nth-child(6):hover { border-color: #9FC5B4 !important; box-shadow: 0 0 0 1px rgba(159,197,180,.2), 0 12px 26px rgba(13,148,136,.05) !important; }
+    html body #work .grid > article:nth-child(7):hover { border-color: #D7B18D !important; box-shadow: 0 0 0 1px rgba(215,177,141,.18), 0 12px 26px rgba(185,136,92,.055) !important; }
+
+    /* Tech Stack: one darker pastel accent per category. */
+    html body #tech-stack .tech-row-card[data-tech-category="languages"]:hover { border-color: #B9A4D0 !important; box-shadow: 0 0 0 1px rgba(185,164,208,.17), 0 10px 22px rgba(124,58,237,.045) !important; }
+    html body #tech-stack .tech-row-card[data-tech-category="hardware"]:hover { border-color: #9FC5B4 !important; box-shadow: 0 0 0 1px rgba(159,197,180,.18), 0 10px 22px rgba(13,148,136,.045) !important; }
+    html body #tech-stack .tech-row-card[data-tech-category="embedded"]:hover { border-color: #9DBDCE !important; box-shadow: 0 0 0 1px rgba(157,189,206,.18), 0 10px 22px rgba(2,132,199,.045) !important; }
+    html body #tech-stack .tech-row-card[data-tech-category="wireless"]:hover { border-color: #D7B18D !important; box-shadow: 0 0 0 1px rgba(215,177,141,.18), 0 10px 22px rgba(185,136,92,.045) !important; }
+    html body #tech-stack .tech-row-card[data-tech-category="tools"]:hover { border-color: #D5A6AE !important; box-shadow: 0 0 0 1px rgba(213,166,174,.18), 0 10px 22px rgba(177,105,120,.045) !important; }
+
+    /* Credentials: the summary counters and credential groups inherit their own pastel. */
+    html body #credentials .metric--mint:hover,
+    html body #credentials .editorial-card[class*="bg-pastel-mintBg"]:hover { border-color: #9FC5B4 !important; box-shadow: 0 0 0 1px rgba(159,197,180,.18), 0 10px 22px rgba(13,148,136,.045) !important; }
+    html body #credentials .metric--sky:hover,
+    html body #credentials .editorial-card[class*="bg-pastel-skyBg"]:hover { border-color: #9DBDCE !important; box-shadow: 0 0 0 1px rgba(157,189,206,.18), 0 10px 22px rgba(2,132,199,.045) !important; }
+    html body #credentials .metric--lavender:hover,
+    html body #credentials .editorial-card[class*="bg-pastel-lavenderBg"]:hover { border-color: #B9A4D0 !important; box-shadow: 0 0 0 1px rgba(185,164,208,.18), 0 10px 22px rgba(124,58,237,.045) !important; }
+    html body #credentials .metric--peach:hover,
+    html body #credentials .editorial-card[class*="bg-pastel-peachBg"]:hover { border-color: #D7B18D !important; box-shadow: 0 0 0 1px rgba(215,177,141,.18), 0 10px 22px rgba(185,136,92,.045) !important; }
+    html body #credentials .metric--rose:hover,
+    html body #credentials .editorial-card[class*="bg-pastel-roseBg"]:hover { border-color: #D5A6AE !important; box-shadow: 0 0 0 1px rgba(213,166,174,.18), 0 10px 22px rgba(177,105,120,.045) !important; }
+
+    /* Education journey: mint, sky and lavender outlines respectively. */
+    html body #education .education-step--mint:hover { border-color: #78AD9A !important; box-shadow: 0 0 0 1px rgba(120,173,154,.19), 0 12px 25px rgba(13,148,136,.055) !important; }
+    html body #education .education-step--sky:hover { border-color: #79AFC8 !important; box-shadow: 0 0 0 1px rgba(121,175,200,.19), 0 12px 25px rgba(2,132,199,.055) !important; }
+    html body #education .education-step--lavender:hover { border-color: #A68DC8 !important; box-shadow: 0 0 0 1px rgba(166,141,200,.19), 0 12px 25px rgba(124,58,237,.055) !important; }
+
+    /* Contact cards: use each link's familiar brand-coloured pastel edge. */
+    html body #contact .contact-link-card:nth-child(1):hover { border-color: #E6AAB5 !important; box-shadow: 0 0 0 1px rgba(230,170,181,.2), 0 9px 20px rgba(225,29,72,.045) !important; }
+    html body #contact .contact-link-card:nth-child(2):hover { border-color: #A8C9DB !important; box-shadow: 0 0 0 1px rgba(168,201,219,.2), 0 9px 20px rgba(2,132,199,.045) !important; }
+    html body #contact .contact-link-card:nth-child(3):hover { border-color: #BDA9D5 !important; box-shadow: 0 0 0 1px rgba(189,169,213,.2), 0 9px 20px rgba(124,58,237,.045) !important; }
+    html body #contact .contact-link-card:nth-child(4):hover { border-color: #A3CDB8 !important; box-shadow: 0 0 0 1px rgba(163,205,184,.2), 0 9px 20px rgba(13,148,136,.045) !important; }
+    html body #contact .contact-link-card:nth-child(5):hover { border-color: #DCC09D !important; box-shadow: 0 0 0 1px rgba(220,192,157,.2), 0 9px 20px rgba(217,119,6,.045) !important; }
+
+    /* Keyboard users get the same clear pastel focus state. */
+    html body .editorial-card:focus-visible,
+    html body .tech-row-card:focus-visible,
+    html body .credential-metric:focus-visible,
+    html body .education-step:focus-visible,
+    html body .contact-link-card:focus-visible {
+      outline: 2px solid #B9A7CA !important;
+      outline-offset: 3px !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html body .editorial-card,
+      html body .tech-row-card,
+      html body .credential-metric,
+      html body .education-step { transition: none !important; }
+    }
+  </style>
+
 </head>
 
-<body class="font-sans antialiased selection:bg-pastel-lavenderBg selection:text-pastel-lavenderAccent dark:selection:bg-purple-900/50 dark:selection:text-purple-200">
+<body class="font-sans antialiased selection:bg-pastel-lavenderBg selection:text-pastel-lavenderAccent ">
+  <div id="cursor-mint-glow" aria-hidden="true"></div>
 
   <!-- =========================================================
        1. MINIMAL TOP NAVBAR (CENTERED FLOATING GLASS PILL ONLY)
        ========================================================= -->
   <header class="fixed top-4 left-0 right-0 z-50 flex justify-center px-3 pointer-events-none">
     <nav aria-label="Primary Navigation" class="nav-pill pointer-events-auto rounded-full px-2 py-1.5 flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto">
-      <a href="#work" data-section="work" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Work</a>
-      <a href="#tech-stack" data-section="tech-stack" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Tech Stack</a>
-      <a href="#credentials" data-section="credentials" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Credentials</a>
-      <a href="#education" data-section="education" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Education</a>
-      <a href="#contact" data-section="contact" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-slate-400 hover:text-ink dark:hover:text-white whitespace-nowrap">Contact</a>
+      <a href="#work" data-section="work" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink whitespace-nowrap">Work</a>
+      <a href="#tech-stack" data-section="tech-stack" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink whitespace-nowrap">Tech Stack</a>
+      <a href="#credentials" data-section="credentials" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink whitespace-nowrap">Credentials</a>
+      <a href="#education" data-section="education" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink whitespace-nowrap">Education</a>
+      <a href="#contact" data-section="contact" class="nav-link px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink whitespace-nowrap">Contact</a>
 
-      <!-- Divider -->
-      <span class="h-4 w-px bg-borderLight dark:bg-darkBorder mx-1 shrink-0" aria-hidden="true"></span>
 
-      <!-- Quiet Light/Dark Theme Toggle -->
-      <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Theme" title="Toggle theme" class="w-8 h-8 rounded-full flex items-center justify-center text-muted dark:text-slate-300 hover:bg-pastel-lavenderBg dark:hover:bg-slate-800 hover:text-pastel-lavenderAccent dark:hover:text-amber-300 transition-colors shrink-0">
-        <!-- Moon Icon (shown in Light mode) -->
-        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-        </svg>
-        <!-- Sun Icon (shown in Dark mode) -->
-        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-        </svg>
-      </button>
     </nav>
   </header>
 
@@ -293,123 +1321,36 @@
          2. HERO SECTION (CLEAN 2-COLUMN WIDESCREEN EDITORIAL)
          ========================================================= -->
     <section id="hero" class="widescreen-wrap py-6 sm:py-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 items-center">
 
-        <!-- Left Column -->
-        <div class="lg:col-span-7 space-y-5 reveal visible">
-          <div>
-            <h1 class="hero-name text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.1] text-ink dark:text-white">
-              Gottumukkala Sri Vaishnavi
-            </h1>
-            <p class="mt-3 text-sm sm:text-base font-medium text-muted dark:text-slate-400 tracking-wide">
-              Electronics &amp; Communication Engineering &nbsp;&middot;&nbsp; Hyderabad, India
-            </p>
-            <!-- Thin 2px Multi-Color Pastel Gradient Divider -->
-            <div class="mt-5 h-[2px] w-full rounded-full" style="background: linear-gradient(90deg, #0D9488 0%, #0284C7 50%, #7C3AED 100%);"></div>
-          </div>
-
-          <p class="text-base sm:text-[1.06rem] leading-relaxed text-muted dark:text-slate-300 max-w-2xl">
-            B.Tech ECE undergraduate at Anurag University with a Diploma in ECE (SBTET Telangana) and industrial training at the Central Institute of Tool Design (CITD), Ministry of MSME. Focused on circuit design, embedded firmware, IoT telemetry, and real-time signal processing prototypes.
+        <!-- Left Column: screenshot-inspired editorial typography; original two-column layout retained -->
+        <div class="space-y-5 reveal visible hero-copy">
+          <h1 class="hero-name">
+            Gottumukkala<br /><em>Sri Vaishnavi.</em>
+          </h1>
+          <p class="hero-thesis">I make <span>hardware</span> and <span>software</span> work beautifully together.</p>
+          <p class="hero-description">
+            B.Tech ECE undergraduate at Anurag University, building thoughtful engineering prototypes across circuit design, embedded firmware, IoT telemetry, computer vision, and real-time signal processing. A Diploma in ECE and industrial training at the Central Institute of Tool Design (CITD), Ministry of MSME, ground my work in hands-on making.
           </p>
-        </div>
-
-        <!-- Right Column: Bespoke Canva-Pastel Animated SVG Oscilloscope & PCB Card -->
-        <div class="lg:col-span-5 reveal visible">
-          <div class="rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder p-4 sm:p-5 shadow-sm">
-            <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Animated pastel oscilloscope waveform and PCB circuit trace illustration">
-              <defs>
-                <linearGradient id="pastelBackdrop" x1="0" y1="0" x2="460" y2="320" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F3EEFF" stop-opacity="0.72" />
-                  <stop offset="50%" stop-color="#EFF6FF" stop-opacity="0.72" />
-                  <stop offset="100%" stop-color="#ECFDF5" stop-opacity="0.78" />
-                </linearGradient>
-                <clipPath id="waveClip">
-                  <rect x="34" y="52" width="268" height="120" rx="14" />
-                </clipPath>
-              </defs>
-
-              <!-- Soft Pastel Editorial Surface -->
-              <rect x="4" y="4" width="452" height="312" rx="22" fill="url(#pastelBackdrop)" class="dark:opacity-20" />
-
-              <!-- Geometric Pastel Node Accents -->
-              <circle cx="412" cy="48" r="18" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.4" class="anim-float" />
-              <rect x="28" y="254" width="28" height="28" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4" class="anim-float" />
-
-              <!-- PCB Trace Paths with Traveling Signal Pulses -->
-              <path d="M168 186 V232 H250" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
-              <path d="M168 186 V232 H250" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" class="anim-trace" />
-
-              <path d="M312 112 H368 V192" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
-              <path d="M312 112 H368 V192" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" class="anim-trace" />
-
-              <path d="M250 264 H104 V224" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
-              <path d="M250 264 H104 V224" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" class="anim-trace" />
-
-              <!-- Glowing Circuit Nodes -->
-              <circle cx="368" cy="112" r="4.5" fill="#7C3AED" class="anim-node" />
-              <circle cx="104" cy="224" r="4.5" fill="#0D9488" class="anim-node" />
-              <circle cx="168" cy="232" r="4" fill="#0284C7" class="anim-node" />
-
-              <!-- Oscilloscope Display Card -->
-              <g class="anim-float">
-                <rect x="22" y="26" width="292" height="160" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.6" />
-                <circle cx="40" cy="40" r="3" fill="#FDA4AF" />
-                <circle cx="52" cy="40" r="3" fill="#FDBA74" />
-                <circle cx="64" cy="40" r="3" fill="#5EEAD4" />
-                <text x="234" y="43" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748B">CH1 · CH2 SYNC</text>
-
-                <!-- Screen Grid -->
-                <rect x="34" y="52" width="268" height="120" rx="14" fill="#FAF9F6" stroke="#ECEAE4" stroke-width="1.2" />
-                <line x1="34" y1="82" x2="302" y2="82" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
-                <line x1="34" y1="112" x2="302" y2="112" stroke="#CBD5E1" stroke-width="1" />
-                <line x1="34" y1="142" x2="302" y2="142" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
-                <line x1="101" y1="52" x2="101" y2="172" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
-                <line x1="168" y1="52" x2="168" y2="172" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
-                <line x1="235" y1="52" x2="235" y2="172" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
-
-                <!-- Animated Dual Channel Waveforms -->
-                <g clip-path="url(#waveClip)">
-                  <path class="anim-wave" d="M14 112 Q34 72 54 112 T94 112 T134 112 T174 112 T214 112 T254 112 T294 112 T334 112 T374 112" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" fill="none" />
-                  <path class="anim-wave-slow" d="M14 112 Q34 140 54 112 T94 112 T134 112 T174 112 T214 112 T254 112 T294 112 T334 112 T374 112" stroke="#0D9488" stroke-width="1.9" stroke-opacity="0.78" stroke-linecap="round" fill="none" />
-                </g>
-              </g>
-
-              <!-- Pastel Silicon MCU / DSP Package -->
-              <g transform="translate(250, 192)">
-                <!-- Chip Pins -->
-                <rect x="20" y="-9" width="6" height="10" rx="2" fill="#C4B5FD" />
-                <rect x="42" y="-9" width="6" height="10" rx="2" fill="#93C5FD" />
-                <rect x="64" y="-9" width="6" height="10" rx="2" fill="#99F6E4" />
-                <rect x="86" y="-9" width="6" height="10" rx="2" fill="#FDBA74" />
-                <rect x="108" y="-9" width="6" height="10" rx="2" fill="#C4B5FD" />
-
-                <rect x="20" y="95" width="6" height="10" rx="2" fill="#99F6E4" />
-                <rect x="42" y="95" width="6" height="10" rx="2" fill="#C4B5FD" />
-                <rect x="64" y="95" width="6" height="10" rx="2" fill="#93C5FD" />
-                <rect x="86" y="95" width="6" height="10" rx="2" fill="#FDA4AF" />
-                <rect x="108" y="95" width="6" height="10" rx="2" fill="#99F6E4" />
-
-                <rect x="0" y="0" width="134" height="96" rx="16" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.8" />
-                <rect x="14" y="14" width="106" height="68" rx="11" fill="#F3EEFF" stroke="#DDD6FE" stroke-width="1.2" />
-                <circle cx="26" cy="26" r="3" fill="#7C3AED" class="anim-node" />
-                <text x="67" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#181C24">MCU · DSP</text>
-                <text x="67" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7C3AED">HARDWARE CORE</text>
-              </g>
-            </svg>
+          <div class="hero-meta-row">
+            <span class="meta-pin"><span aria-hidden="true">⌖</span> Hyderabad, India</span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span class="meta-pin">Electronics &amp; Communication Engineering</span>
           </div>
         </div>
+
 
       </div>
     </section>
 
     <!-- =========================================================
-         3. SELECTED WORK — EXACTLY 7 PROJECTS IN EXACT ORDER (01-07)
+         3. WORK — EXACTLY 7 PROJECTS IN EXACT ORDER (01-07)
             Symmetrical 2-3-2 desktop grid, ZERO filter tabs
          ========================================================= -->
     <section id="work" class="widescreen-wrap py-14 sm:py-16">
       <div class="mb-9 reveal">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Selected Work</h2>
-        <p class="text-sm sm:text-base text-muted dark:text-slate-400 mt-1.5">
+        <h2 class="section-title">Work<span class="title-period">.</span></h2>
+        <p class="section-description text-sm sm:text-base text-muted mt-1.5">
           Seven hardware, signal processing, and embedded builds. Select any project to inspect the full case study.
         </p>
       </div>
@@ -418,10 +1359,11 @@
       <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
 
         <!-- 01. AHEAD -->
-        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white border border-borderLight overflow-hidden flex flex-col justify-between">
           <div>
             <!-- Custom SVG: Acoustic Wavefront Ripples + Sensor Triangulation Nodes -->
-            <div class="h-44 bg-pastel-lavenderBg/80 dark:bg-purple-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+            <div class="h-44 bg-pastel-lavenderBg/80 border-b border-borderLight flex items-center justify-center p-4 project-visual-shell">
+                <span class="project-visual-label project-label--lavender">ACOUSTIC LOCALIZATION</span>
               <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[300px]" aria-hidden="true">
                 <circle cx="160" cy="70" r="54" stroke="#DDD6FE" stroke-width="1.2" stroke-dasharray="4 4" />
                 <circle cx="160" cy="70" r="36" stroke="#C4B5FD" stroke-width="1.2" />
@@ -439,12 +1381,11 @@
             </div>
             <div class="p-6">
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-lavenderBg dark:bg-purple-900/40 text-pastel-lavenderAccent dark:text-purple-300">[01]</span>
               </div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+              <h3 class="font-display font-bold text-lg text-ink leading-snug">
                 AHEAD &mdash; Acoustic Hyper-Localization Engine &amp; Alert Detection
               </h3>
-              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">
                 Multi-sensor acoustic localization and disaster alert pipeline using MATLAB DSP (FFT, 3-sigma noise thresholding, cross-correlation TDOA), MQTT/HTTP telemetry, Node-RED workflows, and ntfy real-time notifications on a tactical map dashboard.
               </p>
               <div class="flex flex-wrap gap-1.5 mt-4">
@@ -456,18 +1397,19 @@
               </div>
             </div>
           </div>
-          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
-            <button type="button" data-project="0" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent dark:hover:text-purple-300 transition-colors inline-flex items-center gap-1.5">
+          <div class="px-6 py-4 border-t border-borderLight bg-canvas/50 flex items-center justify-between">
+            <button type="button" data-project="0" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink hover:text-pastel-lavenderAccent transition-colors inline-flex items-center gap-1.5">
               Case Study <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 02. Solar PV Array Fault Detector -->
-        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white border border-borderLight overflow-hidden flex flex-col justify-between">
           <div>
             <!-- Custom SVG: Solar Cell Grid + Animated I-V / P-V Curve -->
-            <div class="h-44 bg-pastel-peachBg/80 dark:bg-amber-950/20 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+            <div class="h-44 bg-pastel-peachBg/80 border-b border-borderLight flex items-center justify-center p-4 project-visual-shell">
+                <span class="project-visual-label project-label--peach">SOLAR SIGNAL ANALYSIS</span>
               <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[300px]" aria-hidden="true">
                 <rect x="24" y="34" width="94" height="72" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.8" />
                 <line x1="55" y1="34" x2="55" y2="106" stroke="#FED7AA" stroke-width="1.3" />
@@ -484,12 +1426,11 @@
             </div>
             <div class="p-6">
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300">[02]</span>
               </div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+              <h3 class="font-display font-bold text-lg text-ink leading-snug">
                 Fault Detection and Statistical Classification of IV Signal Analysis in Solar PV Array
               </h3>
-              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">
                 Statistical fault detection and classification engine for photovoltaic arrays analyzing I-V and P-V signal curves with a Random Forest model, deployed as an interactive dual-panel Gradio web app on Hugging Face Spaces.
               </p>
               <div class="flex flex-wrap gap-1.5 mt-4">
@@ -501,21 +1442,22 @@
               </div>
             </div>
           </div>
-          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between gap-3">
-            <button type="button" data-project="1" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-peachAccent dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+          <div class="px-6 py-4 border-t border-borderLight bg-canvas/50 flex items-center justify-between gap-3">
+            <button type="button" data-project="1" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink hover:text-pastel-peachAccent transition-colors inline-flex items-center gap-1.5">
               Case Study <span aria-hidden="true">&rarr;</span>
             </button>
-            <a href="https://huggingface.co/spaces/vyshu2k07/PV-Fault-Detector" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-pastel-peachAccent dark:text-amber-300 hover:underline inline-flex items-center gap-1">
+            <a href="https://huggingface.co/spaces/vyshu2k07/PV-Fault-Detector" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-pastel-peachAccent hover:underline inline-flex items-center gap-1">
               Live App <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </article>
 
         <!-- 03. Computer Vision — ASL Recognition & Eye-Blink Controller -->
-        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white border border-borderLight overflow-hidden flex flex-col justify-between">
           <div>
             <!-- Custom SVG: Wireframe Hand Landmarks + Optical Frame Brackets -->
-            <div class="h-40 bg-pastel-skyBg/80 dark:bg-sky-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+            <div class="h-40 bg-pastel-skyBg/80 border-b border-borderLight flex items-center justify-center p-4 project-visual-shell">
+                <span class="project-visual-label project-label--sky">COMPUTER VISION</span>
               <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[230px]" aria-hidden="true">
                 <!-- Optical Frame Brackets -->
                 <path d="M54 32 V20 H68 M192 20 H206 V32 M54 98 V110 H68 M192 110 H206 V98" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" />
@@ -542,12 +1484,11 @@
             </div>
             <div class="p-5">
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-skyBg dark:bg-sky-900/40 text-pastel-skyAccent dark:text-sky-300">[03]</span>
               </div>
-              <h3 class="font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+              <h3 class="font-display font-bold text-base sm:text-lg text-ink leading-snug">
                 Computer Vision &mdash; ASL Recognition &amp; Eye-Blink Controller
               </h3>
-              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">
                 Real-time vision interfaces built in Python using OpenCV and MediaPipe—combining 21-landmark American Sign Language (ASL) gesture classification with an Eye-Aspect-Ratio (EAR) blink detector that triggers wireless ESP32 HTTP commands.
               </p>
               <div class="flex flex-wrap gap-1.5 mt-4">
@@ -559,18 +1500,19 @@
               </div>
             </div>
           </div>
-          <div class="px-5 py-3.5 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
-            <button type="button" data-project="2" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-skyAccent dark:hover:text-sky-300 transition-colors inline-flex items-center gap-1.5">
+          <div class="px-5 py-3.5 border-t border-borderLight bg-canvas/50 flex items-center justify-between">
+            <button type="button" data-project="2" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink hover:text-pastel-skyAccent transition-colors inline-flex items-center gap-1.5">
               Case Study <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 04. IoT Coal Mine Safety Monitoring System -->
-        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white border border-borderLight overflow-hidden flex flex-col justify-between">
           <div>
             <!-- Custom SVG: Telemetry Sensor Node + Wireless Signal Arcs & Safety Gauge -->
-            <div class="h-40 bg-pastel-roseBg/80 dark:bg-rose-950/20 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+            <div class="h-40 bg-pastel-roseBg/80 border-b border-borderLight flex items-center justify-center p-4 project-visual-shell">
+                <span class="project-visual-label project-label--rose">SAFETY TELEMETRY</span>
               <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[230px]" aria-hidden="true">
                 <!-- Sensor Node -->
                 <rect x="34" y="46" width="58" height="44" rx="10" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.8" />
@@ -589,12 +1531,11 @@
             </div>
             <div class="p-5">
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-roseBg dark:bg-rose-900/40 text-pastel-roseAccent dark:text-rose-300">[04]</span>
               </div>
-              <h3 class="font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+              <h3 class="font-display font-bold text-base sm:text-lg text-ink leading-snug">
                 IoT Coal Mine Safety Monitoring System
               </h3>
-              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">
                 Connected underground safety telemetry prototype monitoring hazardous gas levels, ambient temperature, and environmental anomalies in real time with automated threshold alerts and live IoT dashboard logging.
               </p>
               <div class="flex flex-wrap gap-1.5 mt-4">
@@ -605,18 +1546,19 @@
               </div>
             </div>
           </div>
-          <div class="px-5 py-3.5 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
-            <button type="button" data-project="3" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-roseAccent dark:hover:text-rose-300 transition-colors inline-flex items-center gap-1.5">
+          <div class="px-5 py-3.5 border-t border-borderLight bg-canvas/50 flex items-center justify-between">
+            <button type="button" data-project="3" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink hover:text-pastel-roseAccent transition-colors inline-flex items-center gap-1.5">
               Case Study <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 05. Li-Fi Optical Wireless Link (PC to LCD) -->
-        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+        <article class="md:col-span-2 editorial-card reveal rounded-3xl bg-white border border-borderLight overflow-hidden flex flex-col justify-between">
           <div>
             <!-- Custom SVG: Light-Beam Pulses LED -> Solar Receiver -->
-            <div class="h-40 bg-pastel-lavenderBg/80 dark:bg-purple-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+            <div class="h-40 bg-pastel-lavenderBg/80 border-b border-borderLight flex items-center justify-center p-4 project-visual-shell">
+                <span class="project-visual-label project-label--lavender">OPTICAL COMMUNICATION</span>
               <svg viewBox="0 0 260 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[230px]" aria-hidden="true">
                 <rect x="20" y="46" width="34" height="38" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" />
                 <circle cx="37" cy="65" r="9" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.5" class="anim-node" />
@@ -631,13 +1573,12 @@
             </div>
             <div class="p-5">
               <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-lavenderBg dark:bg-purple-900/40 text-pastel-lavenderAccent dark:text-purple-300">[05]</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-mintBg dark:bg-teal-900/40 text-pastel-mintAccent dark:text-teal-300 border border-teal-200 dark:border-teal-800">Project Certificate &middot; CITD (Ministry of MSME)</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-mintBg text-pastel-mintAccent border border-teal-200 ">Project Certificate &middot; CITD (Ministry of MSME)</span>
               </div>
-              <h3 class="font-display font-bold text-base sm:text-lg text-ink dark:text-white leading-snug">
+              <h3 class="font-display font-bold text-base sm:text-lg text-ink leading-snug">
                 Li-Fi Optical Communication (PC to LCD)
               </h3>
-              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">
                 Visible-light text transmission chain from PC to a 16x2 I2C LCD built during industrial training at CITD (Ministry of MSME), utilizing an Arduino Uno R3, IRF540 MOSFET driver, 3W LED transmitter, 5V solar panel receiver, and LM358 amplifier.
               </p>
               <div class="flex flex-wrap gap-1.5 mt-4">
@@ -649,18 +1590,19 @@
               </div>
             </div>
           </div>
-          <div class="px-5 py-3.5 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
-            <button type="button" data-project="4" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent dark:hover:text-purple-300 transition-colors inline-flex items-center gap-1.5">
+          <div class="px-5 py-3.5 border-t border-borderLight bg-canvas/50 flex items-center justify-between">
+            <button type="button" data-project="4" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink hover:text-pastel-lavenderAccent transition-colors inline-flex items-center gap-1.5">
               Case Study <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 06. AI-Enabled Sign-Language-to-Speech Smart Glove -->
-        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white border border-borderLight overflow-hidden flex flex-col justify-between">
           <div>
             <!-- Custom SVG: Sensor Glove Silhouette with 5 Flex-Channel Traces -->
-            <div class="h-44 bg-pastel-mintBg/80 dark:bg-teal-950/25 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+            <div class="h-44 bg-pastel-mintBg/80 border-b border-borderLight flex items-center justify-center p-4 project-visual-shell">
+                <span class="project-visual-label project-label--mint">ASSISTIVE HARDWARE</span>
               <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[290px]" aria-hidden="true">
                 <path d="M84 114 V66 C84 60 92 60 92 66 V78 M92 78 V36 C92 30 102 30 102 36 V72 M102 72 V24 C102 18 112 18 112 24 V70 M112 70 V28 C112 22 122 22 122 28 V72 M122 72 V44 C122 38 132 38 132 44 V92 C132 108 120 118 106 118 H92 C86 118 84 116 84 114 Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-linejoin="round" />
                 <line x1="88" y1="68" x2="88" y2="86" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round" class="anim-node" />
@@ -678,13 +1620,12 @@
             </div>
             <div class="p-6">
               <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-mintBg dark:bg-teal-900/40 text-pastel-mintAccent dark:text-teal-300">[06]</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-mintBg dark:bg-teal-900/40 text-pastel-mintAccent dark:text-teal-300 border border-teal-200 dark:border-teal-800">Project Certificate</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-mintBg text-pastel-mintAccent border border-teal-200 ">Project Certificate</span>
               </div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+              <h3 class="font-display font-bold text-lg text-ink leading-snug">
                 AI-Enabled Sign-Language-to-Speech Smart Glove
               </h3>
-              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">
                 Wearable assistive hardware prototype capturing finger flexion and 9-DOF hand orientation via five flex sensors, MCP3208 12-bit ADC, and ICM-20948 IMU on a Raspberry Pi 4B, translating gestures into speech with the Gemini API.
               </p>
               <div class="flex flex-wrap gap-1.5 mt-4">
@@ -696,18 +1637,19 @@
               </div>
             </div>
           </div>
-          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
-            <button type="button" data-project="5" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-mintAccent dark:hover:text-teal-300 transition-colors inline-flex items-center gap-1.5">
+          <div class="px-6 py-4 border-t border-borderLight bg-canvas/50 flex items-center justify-between">
+            <button type="button" data-project="5" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink hover:text-pastel-mintAccent transition-colors inline-flex items-center gap-1.5">
               Case Study <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </article>
 
         <!-- 07. 2D CNC Writing Machine -->
-        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder overflow-hidden flex flex-col justify-between">
+        <article class="md:col-span-3 editorial-card reveal rounded-3xl bg-white border border-borderLight overflow-hidden flex flex-col justify-between">
           <div>
             <!-- Custom SVG: XY Gantry Rails with Animated Pen Head -->
-            <div class="h-44 bg-pastel-peachBg/80 dark:bg-amber-950/20 border-b border-borderLight dark:border-darkBorder flex items-center justify-center p-4">
+            <div class="h-44 bg-pastel-peachBg/80 border-b border-borderLight flex items-center justify-center p-4 project-visual-shell">
+                <span class="project-visual-label project-label--peach">MOTION CONTROL</span>
               <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full max-w-[290px]" aria-hidden="true">
                 <rect x="52" y="24" width="216" height="92" rx="10" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.8" />
                 <line x1="34" y1="38" x2="286" y2="38" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
@@ -721,13 +1663,12 @@
             </div>
             <div class="p-6">
               <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300">[07]</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800">Project Certificate</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-pastel-peachBg text-pastel-peachAccent border border-amber-200 ">Project Certificate</span>
               </div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug">
+              <h3 class="font-display font-bold text-lg text-ink leading-snug">
                 2D Writing Machine
               </h3>
-              <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-muted mt-2 leading-relaxed line-clamp-2">
                 Automated XY-axis electromechanical plotting and writing machine combining stepper/servo kinematics, microcontroller motion control, and coordinate path execution for precision automated text drawing.
               </p>
               <div class="flex flex-wrap gap-1.5 mt-4">
@@ -738,8 +1679,8 @@
               </div>
             </div>
           </div>
-          <div class="px-6 py-4 border-t border-borderLight dark:border-darkBorder bg-canvas/50 dark:bg-darkCanvas/40 flex items-center justify-between">
-            <button type="button" data-project="6" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink dark:text-slate-200 hover:text-pastel-peachAccent dark:hover:text-amber-300 transition-colors inline-flex items-center gap-1.5">
+          <div class="px-6 py-4 border-t border-borderLight bg-canvas/50 flex items-center justify-between">
+            <button type="button" data-project="6" class="open-modal-btn text-xs sm:text-sm font-semibold text-ink hover:text-pastel-peachAccent transition-colors inline-flex items-center gap-1.5">
               Case Study <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
@@ -749,73 +1690,70 @@
     </section>
 
     <!-- =========================================================
-         4. TECH STACK (EXACT GITHUB README MIRROR — NO FOOTNOTES)
+         4. TECH STACK — FILTERABLE CATEGORY ROWS
          ========================================================= -->
     <section id="tech-stack" class="widescreen-wrap py-14 sm:py-16">
-      <div class="mb-9 reveal">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Tech Stack</h2>
+      <div class="mb-7 reveal">
+        <h2 class="section-title">Tech Stack<span class="title-period">.</span></h2>
+        <p class="section-description">A practical toolkit across programming, hardware, embedded systems, signal processing, and development.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
-        <!-- 1. Languages & HDL (Purple #8957E5) -->
-        <div class="md:col-span-2 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #8957E5;"></div>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Languages &amp; HDL</h3>
-          <div class="flex flex-wrap gap-2 pl-1.5">
-            <span class="code-pill">C / C++ / Java / Python</span>
-            <span class="code-pill">MATLAB</span>
-            <span class="code-pill">Verilog HDL</span>
-          </div>
-        </div>
-
-        <!-- 2. Hardware, EDA & VLSI (Green #3FB950) -->
-        <div class="md:col-span-2 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #3FB950;"></div>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Hardware, EDA &amp; VLSI</h3>
-          <div class="flex flex-wrap gap-2 pl-1.5">
-            <span class="code-pill">NI Multisim</span>
-            <span class="code-pill">PCB Design (KiCad &amp; Zero-PCB)</span>
-            <span class="code-pill">ModelSim</span>
-            <span class="code-pill">Xilinx Vivado</span>
-          </div>
-        </div>
-
-        <!-- 3. Embedded Systems & IoT (Blue #2F81F7) -->
-        <div class="md:col-span-2 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #2F81F7;"></div>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Embedded Systems &amp; IoT</h3>
-          <div class="flex flex-wrap gap-2 pl-1.5">
-            <span class="code-pill">8051 (Keil) / Arduino / ESP</span>
-            <span class="code-pill">Raspberry Pi</span>
-            <span class="code-pill">HTTP / MQTT</span>
-            <span class="code-pill">ThingSpeak / Node-RED / ntfy</span>
-          </div>
-        </div>
-
-        <!-- 4. Signal Processing & ML (Amber #D29922) -->
-        <div class="md:col-span-3 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #D29922;"></div>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Signal Processing &amp; ML</h3>
-          <div class="flex flex-wrap gap-2 pl-1.5">
-            <span class="code-pill">LabVIEW</span>
-            <span class="code-pill">Google Colab</span>
-            <span class="code-pill">Hugging Face</span>
-            <span class="code-pill">Gradio</span>
-          </div>
-        </div>
-
-        <!-- 5. Development Tools (Coral #F85149) -->
-        <div class="md:col-span-3 editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 bottom-0 left-0 w-1" style="background-color: #F85149;"></div>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mb-3.5 pl-1.5">Development Tools</h3>
-          <div class="flex flex-wrap gap-2 pl-1.5">
-            <span class="code-pill">MS Office</span>
-            <span class="code-pill">Canva</span>
-            <span class="code-pill">VS Code</span>
-            <span class="code-pill">GitHub</span>
-          </div>
-        </div>
+      <div class="tech-filter-bar reveal" role="group" aria-label="Filter technology categories">
+        <button class="tech-filter is-active" type="button" data-tech-filter="all" aria-pressed="true">All</button>
+        <button class="tech-filter" type="button" data-tech-filter="languages" aria-pressed="false">Languages &amp; HDL</button>
+        <button class="tech-filter" type="button" data-tech-filter="hardware" aria-pressed="false">Hardware &amp; VLSI</button>
+        <button class="tech-filter" type="button" data-tech-filter="embedded" aria-pressed="false">Embedded &amp; IoT</button>
+        <button class="tech-filter" type="button" data-tech-filter="wireless" aria-pressed="false">Wireless &amp; DSP</button>
+        <button class="tech-filter" type="button" data-tech-filter="tools" aria-pressed="false">Tools</button>
       </div>
+
+      <div class="tech-rows-grid" id="tech-rows-grid" aria-live="polite">
+        <article class="tech-row-card reveal" data-tech-category="languages">
+          <span class="tech-row-name">C / C++ / Java / Python</span>
+          <span class="tech-row-tag tech-tag--lavender">LANGUAGES</span>
+        </article>
+        <article class="tech-row-card reveal" data-tech-category="languages">
+          <span class="tech-row-name">MATLAB / Verilog HDL</span>
+          <span class="tech-row-tag tech-tag--lavender">HDL / SIM</span>
+        </article>
+
+        <article class="tech-row-card reveal" data-tech-category="hardware">
+          <span class="tech-row-name">PCB Design (KiCad &amp; Zero-PCB)</span>
+          <span class="tech-row-tag tech-tag--mint">HARDWARE</span>
+        </article>
+        <article class="tech-row-card reveal" data-tech-category="hardware">
+          <span class="tech-row-name">NI Multisim / ModelSim / Xilinx Vivado</span>
+          <span class="tech-row-tag tech-tag--mint">EDA &amp; VLSI</span>
+        </article>
+
+        <article class="tech-row-card reveal" data-tech-category="embedded">
+          <span class="tech-row-name">8051 (Keil) / Arduino / ESP / Raspberry Pi</span>
+          <span class="tech-row-tag tech-tag--sky">EMBEDDED</span>
+        </article>
+        <article class="tech-row-card reveal" data-tech-category="embedded">
+          <span class="tech-row-name">HTTP / MQTT / ThingSpeak / Node-RED / ntfy</span>
+          <span class="tech-row-tag tech-tag--sky">IOT STACK</span>
+        </article>
+
+        <article class="tech-row-card reveal" data-tech-category="wireless">
+          <span class="tech-row-name">Li-Fi Optical Communication / LED / Solar Receiver</span>
+          <span class="tech-row-tag tech-tag--peach">WIRELESS</span>
+        </article>
+        <article class="tech-row-card reveal" data-tech-category="wireless">
+          <span class="tech-row-name">LabVIEW / MATLAB DSP / FFT / TDOA</span>
+          <span class="tech-row-tag tech-tag--peach">DSP / SIGNALS</span>
+        </article>
+
+        <article class="tech-row-card reveal" data-tech-category="tools">
+          <span class="tech-row-name">Google Colab / Gradio / Hugging Face</span>
+          <span class="tech-row-tag tech-tag--rose">ML / DEPLOY</span>
+        </article>
+        <article class="tech-row-card reveal" data-tech-category="tools">
+          <span class="tech-row-name">VS Code &middot; GitHub &middot; Canva &middot; MS Office</span>
+          <span class="tech-row-tag tech-tag--rose">DEV TOOLS</span>
+        </article>
+      </div>
+      <p class="tech-empty-state" id="tech-empty-state" hidden>No items in this category yet.</p>
     </section>
 
     <!-- =========================================================
@@ -824,89 +1762,97 @@
          ========================================================= -->
     <section id="credentials" class="widescreen-wrap py-14 sm:py-16">
       <div class="mb-9 reveal">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Credentials, Certifications &amp; Honours</h2>
+        <h2 class="section-title">Credentials, Certifications &amp; Honours<span class="title-period">.</span></h2>
+      </div>
+
+      <div class="credential-metrics reveal" aria-label="Credential summary">
+        <div class="credential-metric metric--mint"><strong>03</strong><span>PROJECT CERTIFICATES</span></div>
+        <div class="credential-metric metric--sky"><strong>02</strong><span>NPTEL CERTIFICATES</span></div>
+        <div class="credential-metric metric--lavender"><strong>05</strong><span>COURSES &amp; WORKSHOPS</span></div>
+        <div class="credential-metric metric--peach"><strong>03</strong><span>DIPLOMA MERIT YEARS</span></div>
+        <div class="credential-metric metric--rose"><strong>02</strong><span>NCC ELOCUTION PRIZES</span></div>
       </div>
 
       <!-- PART A: TECHNICAL CERTIFICATIONS & WORKSHOPS -->
       <div class="mb-10">
-        <p class="font-mono text-xs uppercase tracking-widest text-muted dark:text-slate-400 mb-4 reveal">Part A &mdash; Technical Certifications &amp; Workshops</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-muted mb-4 reveal">Part A &mdash; Technical Certifications &amp; Workshops</p>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
           <!-- 1. Project Certifications (Mint) -->
-          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-mintBg/60 dark:bg-darkCard border border-teal-200/80 dark:border-darkBorder">
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-mintBg/60 border border-teal-200/80 ">
             <div class="flex items-center gap-3 mb-5">
-              <div class="w-9 h-9 rounded-xl bg-white dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 flex items-center justify-center text-pastel-mintAccent dark:text-teal-300">
+              <div class="w-9 h-9 rounded-xl bg-white border border-teal-200 flex items-center justify-center text-pastel-mintAccent ">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               </div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Project Certifications</h3>
+              <h3 class="font-display font-bold text-lg text-ink ">Project Certifications</h3>
             </div>
             <ul class="space-y-3">
-              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">Li-Fi Optical Communication (PC to LCD)</p>
-                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Industrial Training Project Certificate &middot; Central Institute of Tool Design (CITD), Ministry of MSME</p>
+              <li class="p-3.5 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">Li-Fi Optical Communication (PC to LCD)</p>
+                <p class="text-xs text-muted mt-0.5">Industrial Training Project Certificate &middot; Central Institute of Tool Design (CITD), Ministry of MSME</p>
               </li>
-              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">AI-Enabled Sign-Language-to-Speech Smart Glove</p>
-                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Project Certificate</p>
+              <li class="p-3.5 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">AI-Enabled Sign-Language-to-Speech Smart Glove</p>
+                <p class="text-xs text-muted mt-0.5">Project Certificate</p>
               </li>
-              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">2D CNC Writing Machine</p>
-                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Project Certificate</p>
+              <li class="p-3.5 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">2D CNC Writing Machine</p>
+                <p class="text-xs text-muted mt-0.5">Project Certificate</p>
               </li>
             </ul>
           </div>
 
           <!-- 2. NPTEL (SWAYAM) Certifications (Sky Blue) -->
-          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-skyBg/60 dark:bg-darkCard border border-sky-200/80 dark:border-darkBorder">
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-skyBg/60 border border-sky-200/80 ">
             <div class="flex items-center gap-3 mb-5">
-              <div class="w-9 h-9 rounded-xl bg-white dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-pastel-skyAccent dark:text-sky-300">
+              <div class="w-9 h-9 rounded-xl bg-white border border-sky-200 flex items-center justify-center text-pastel-skyAccent ">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
               </div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white">NPTEL (SWAYAM)</h3>
+              <h3 class="font-display font-bold text-lg text-ink ">NPTEL (SWAYAM)</h3>
             </div>
             <ul class="space-y-3">
-              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder flex items-start justify-between gap-2">
+              <li class="p-3.5 rounded-2xl bg-white/90 border border-borderLight flex items-start justify-between gap-2">
                 <div>
-                  <p class="font-semibold text-sm text-ink dark:text-slate-100">Digital Circuits (DC)</p>
-                  <p class="text-xs text-muted dark:text-slate-400 mt-0.5">NPTEL Online Certification</p>
+                  <p class="font-semibold text-sm text-ink ">Digital Circuits (DC)</p>
+                  <p class="text-xs text-muted mt-0.5">NPTEL Online Certification</p>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800 whitespace-nowrap">Elite Certificate</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pastel-peachBg text-pastel-peachAccent border border-amber-200 whitespace-nowrap">Elite Certificate</span>
               </li>
-              <li class="p-3.5 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">Microprocessors and Microcontrollers (MPMC)</p>
-                <p class="text-xs text-muted dark:text-slate-400 mt-0.5">Certified &middot; NPTEL / SWAYAM</p>
+              <li class="p-3.5 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">Microprocessors and Microcontrollers (MPMC)</p>
+                <p class="text-xs text-muted mt-0.5">Certified &middot; NPTEL / SWAYAM</p>
               </li>
             </ul>
           </div>
 
           <!-- 3. Industry Courses & Workshops (Lavender) -->
-          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-lavenderBg/60 dark:bg-darkCard border border-purple-200/80 dark:border-darkBorder">
+          <div class="editorial-card reveal rounded-3xl p-6 bg-pastel-lavenderBg/60 border border-purple-200/80 ">
             <div class="flex items-center gap-3 mb-5">
-              <div class="w-9 h-9 rounded-xl bg-white dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-pastel-lavenderAccent dark:text-purple-300">
+              <div class="w-9 h-9 rounded-xl bg-white border border-purple-200 flex items-center justify-center text-pastel-lavenderAccent ">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
               </div>
-              <h3 class="font-display font-bold text-lg text-ink dark:text-white">Industry Courses &amp; Workshops</h3>
+              <h3 class="font-display font-bold text-lg text-ink ">Industry Courses &amp; Workshops</h3>
             </div>
             <ul class="space-y-2.5">
-              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">Infosys Springboard</p>
-                <p class="text-xs text-muted dark:text-slate-400">Technical Course Certifications</p>
+              <li class="p-3 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">Infosys Springboard</p>
+                <p class="text-xs text-muted ">Technical Course Certifications</p>
               </li>
-              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">IEEE Hands-on Workshop</p>
-                <p class="text-xs text-muted dark:text-slate-400">AI-Driven Smart IoT (Anurag University)</p>
+              <li class="p-3 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">IEEE Hands-on Workshop</p>
+                <p class="text-xs text-muted ">AI-Driven Smart IoT (Anurag University)</p>
               </li>
-              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">ArcLabs</p>
-                <p class="text-xs text-muted dark:text-slate-400">AI &amp; IoT Hands-on Workshop Certificate</p>
+              <li class="p-3 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">ArcLabs</p>
+                <p class="text-xs text-muted ">AI &amp; IoT Hands-on Workshop Certificate</p>
               </li>
-              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">IBM SkillsBuild</p>
-                <p class="text-xs text-muted dark:text-slate-400">Generative AI &amp; CognitiveX Hackathon Certification (with SmartBridge &amp; FutureSkills Prime)</p>
+              <li class="p-3 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">IBM SkillsBuild</p>
+                <p class="text-xs text-muted ">Generative AI &amp; CognitiveX Hackathon Certification (with SmartBridge &amp; FutureSkills Prime)</p>
               </li>
-              <li class="p-3 rounded-2xl bg-white/90 dark:bg-darkCanvas/60 border border-borderLight dark:border-darkBorder">
-                <p class="font-semibold text-sm text-ink dark:text-slate-100">Brainovision</p>
-                <p class="text-xs text-muted dark:text-slate-400">Essential Skills Training Program (ESTP)</p>
+              <li class="p-3 rounded-2xl bg-white/90 border border-borderLight ">
+                <p class="font-semibold text-sm text-ink ">Brainovision</p>
+                <p class="text-xs text-muted ">Essential Skills Training Program (ESTP)</p>
               </li>
             </ul>
           </div>
@@ -916,48 +1862,48 @@
 
       <!-- PART B: NON-TECHNICAL HONOURS, MERIT & LEADERSHIP -->
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-muted dark:text-slate-400 mb-4 reveal">Part B &mdash; Non-Technical Honours, Merit &amp; Leadership</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-muted mb-4 reveal">Part B &mdash; Non-Technical Honours, Merit &amp; Leadership</p>
         <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
 
           <!-- 1. Academic Merit Certificates (All 3 Diploma Years) -->
-          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
-            <h3 class="font-display font-bold text-base text-ink dark:text-white">Academic Merit Certificates</h3>
-            <p class="text-xs font-mono text-pastel-peachAccent dark:text-amber-300 mt-0.5">All 3 Diploma Years</p>
-            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 border border-amber-200/80 ">
+            <h3 class="font-display font-bold text-base text-ink ">Academic Merit Certificates</h3>
+            <p class="text-xs font-mono text-pastel-peachAccent mt-0.5">All 3 Diploma Years</p>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
               Awarded separate Merit Certificates for each of the three years of Diploma in ECE (Year 1, Year 2, and Year 3).
             </p>
           </div>
 
           <!-- 2. NCC — Elocution Prizes -->
-          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 dark:bg-darkCard border border-rose-200/80 dark:border-darkBorder">
-            <h3 class="font-display font-bold text-base text-ink dark:text-white">NCC &mdash; Elocution Prizes</h3>
-            <p class="text-xs font-mono text-pastel-roseAccent dark:text-rose-300 mt-0.5">2 Prizes Won</p>
-            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 border border-rose-200/80 ">
+            <h3 class="font-display font-bold text-base text-ink ">NCC &mdash; Elocution Prizes</h3>
+            <p class="text-xs font-mono text-pastel-roseAccent mt-0.5">2 Prizes Won</p>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
               Won 2 Prizes in NCC Elocution competitions.
             </p>
           </div>
 
           <!-- 3. TASK Telangana -->
-          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
-            <h3 class="font-display font-bold text-base text-ink dark:text-white">TASK Telangana</h3>
-            <p class="text-xs font-mono text-pastel-peachAccent dark:text-amber-300 mt-0.5">Coordinator &amp; Participant</p>
-            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+          <div class="md:col-span-2 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 border border-amber-200/80 ">
+            <h3 class="font-display font-bold text-base text-ink ">TASK Telangana</h3>
+            <p class="text-xs font-mono text-pastel-peachAccent mt-0.5">Coordinator &amp; Participant</p>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
               Student Coordinator Certificate &amp; Participation Certificate from Telangana Academy for Skill and Knowledge (TASK).
             </p>
           </div>
 
           <!-- 4. Anchoring Certificate -->
-          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 dark:bg-darkCard border border-rose-200/80 dark:border-darkBorder">
-            <h3 class="font-display font-bold text-base text-ink dark:text-white">Anchoring Certificate</h3>
-            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-roseBg/65 border border-rose-200/80 ">
+            <h3 class="font-display font-bold text-base text-ink ">Anchoring Certificate</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
               Official Anchoring Certificate for hosting college events and technical sessions.
             </p>
           </div>
 
           <!-- 5. College Fests — PPTs, Essays & Seminars -->
-          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 dark:bg-darkCard border border-amber-200/80 dark:border-darkBorder">
-            <h3 class="font-display font-bold text-base text-ink dark:text-white">College Fests &mdash; PPTs, Essays &amp; Seminars</h3>
-            <p class="text-sm text-muted dark:text-slate-400 mt-2 leading-relaxed">
+          <div class="md:col-span-3 editorial-card reveal rounded-2xl p-5 bg-pastel-peachBg/65 border border-amber-200/80 ">
+            <h3 class="font-display font-bold text-base text-ink ">College Fests &mdash; PPTs, Essays &amp; Seminars</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
               Multiple certificates earned across inter- and intra-college fests for Technical Paper/PPT Presentations, Essay Writing, and Seminars.
             </p>
           </div>
@@ -967,48 +1913,61 @@
     </section>
 
     <!-- =========================================================
-         6. EDUCATION TIMELINE (COMPACT 3-CARD HORIZONTAL STRIP)
+         6. EDUCATION — CONNECTED ACADEMIC JOURNEY
          ========================================================= -->
     <section id="education" class="widescreen-wrap py-14 sm:py-16">
       <div class="mb-9 reveal">
-        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Education</h2>
+        <h2 class="section-title">Education<span class="title-period">.</span></h2>
+        <p class="section-description">A path from formal ECE study to hands-on industrial training.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- B.Tech -->
-        <div class="editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-pastel-mintAccent"></div>
-          <span class="font-mono text-xs font-semibold text-pastel-mintAccent dark:text-teal-300">B.Tech in ECE</span>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mt-1.5 leading-snug">
-            Anurag University - School of Engineering
-          </h3>
-          <p class="text-xs text-muted dark:text-slate-400 mt-2">Hyderabad &middot; Pursuing</p>
-        </div>
+      <div class="education-journey">
+        <div class="education-journey-track" aria-hidden="true"></div>
+        <div class="education-journey-grid">
+          <article class="education-step education-step--mint editorial-card reveal">
+            <div class="education-step-top">
+              <div class="education-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6 11v5.1c3.4 2.7 8.6 2.7 12 0V11M21.5 9v6"/><path d="M21.5 15.2a1.5 1.5 0 0 0 0 3"/></svg>
+              </div>
+              <span class="education-step-status">PURSUING</span>
+            </div>
+            <p class="education-step-kicker">B.TECH IN ECE</p>
+            <h3>Anurag University — School of Engineering</h3>
+            <p class="education-step-location">Hyderabad, India</p>
+            <div class="education-step-foot"><span class="education-dot"></span> Undergraduate degree</div>
+          </article>
 
-        <!-- Diploma -->
-        <div class="editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-pastel-skyAccent"></div>
-          <span class="font-mono text-xs font-semibold text-pastel-skyAccent dark:text-sky-300">Diploma in ECE</span>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mt-1.5 leading-snug">
-            TKR College of Engineering and Technology, SBTET
-          </h3>
-          <p class="text-xs text-muted dark:text-slate-400 mt-2">Telangana &middot; Completed</p>
-        </div>
+          <article class="education-step education-step--sky editorial-card reveal">
+            <div class="education-step-top">
+              <div class="education-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg>
+              </div>
+              <span class="education-step-status">COMPLETED</span>
+            </div>
+            <p class="education-step-kicker">DIPLOMA IN ECE</p>
+            <h3>TKR College of Engineering and Technology, SBTET</h3>
+            <p class="education-step-location">Telangana, India</p>
+            <div class="education-step-foot"><span class="education-dot"></span> Diploma qualification</div>
+          </article>
 
-        <!-- Industrial Training -->
-        <div class="editorial-card reveal rounded-2xl p-6 bg-white dark:bg-darkCard border border-borderLight dark:border-darkBorder relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-pastel-lavenderAccent"></div>
-          <span class="font-mono text-xs font-semibold text-pastel-lavenderAccent dark:text-purple-300">Industrial Training (ECE)</span>
-          <h3 class="font-display font-bold text-base text-ink dark:text-white mt-1.5 leading-snug">
-            Central Institute of Tool Design (CITD), Ministry of MSME
-          </h3>
-          <p class="text-xs text-muted dark:text-slate-400 mt-2">Balanagar, Hyderabad &middot; Completed</p>
-          <div class="flex flex-wrap gap-1.5 mt-3">
-            <span class="code-pill">Verilog HDL</span>
-            <span class="code-pill">Python</span>
-            <span class="code-pill">PCB Design</span>
-            <span class="code-pill">IoT</span>
-          </div>
+          <article class="education-step education-step--lavender editorial-card reveal">
+            <div class="education-step-top">
+              <div class="education-step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M10 10h4v4h-4z"/></svg>
+              </div>
+              <span class="education-step-status">COMPLETED</span>
+            </div>
+            <p class="education-step-kicker">INDUSTRIAL TRAINING · ECE</p>
+            <h3>Central Institute of Tool Design (CITD), Ministry of MSME</h3>
+            <p class="education-step-location">Balanagar, Hyderabad, India</p>
+            <div class="education-step-skills">
+              <span class="code-pill">Verilog HDL</span>
+              <span class="code-pill">Python</span>
+              <span class="code-pill">PCB Design</span>
+              <span class="code-pill">IoT</span>
+            </div>
+            <div class="education-step-foot"><span class="education-dot"></span> Hands-on industrial training</div>
+          </article>
         </div>
       </div>
     </section>
@@ -1017,80 +1976,81 @@
          7. GET IN TOUCH / CLOSING BAND
          ========================================================= -->
     <section id="contact" class="widescreen-wrap pt-14 pb-8">
-      <div class="reveal rounded-3xl bg-gradient-to-br from-pastel-lavenderBg/75 via-white to-pastel-mintBg/70 dark:from-darkCard dark:via-darkCard dark:to-darkCard border border-borderLight dark:border-darkBorder p-8 sm:p-12">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-xl">
-            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink dark:text-white">Get in Touch</h2>
-            <p class="text-sm sm:text-base text-muted dark:text-slate-400 mt-2 leading-relaxed">
-              Open to engineering discussions, hardware collaborations, and new opportunities.
+      <div class="contact-panel reveal rounded-3xl bg-gradient-to-br from-pastel-lavenderBg/75 via-white to-pastel-mintBg/70 border border-borderLight p-8 sm:p-12">
+        <img class="contact-star" src="data:image/png;base64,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" alt="" aria-hidden="true" draggable="false" />
+        <div class="contact-top-row">
+          <div class="contact-intro">
+            <h2 class="contact-title">Have a good<br /><em>problem to solve?</em></h2>
+            <p class="contact-description text-sm sm:text-base text-muted mt-2 leading-relaxed">
+              I’m open to engineering discussions, hardware collaborations, and opportunities<br class="contact-desktop-break" /> to learn, contribute, and build something useful.
             </p>
           </div>
 
           <!-- Interactive Email Pill with mailto + 1-click Copy -->
-          <div class="inline-flex items-center gap-2 rounded-full bg-white dark:bg-darkCanvas border border-borderLight dark:border-darkBorder pl-4 pr-2 py-2 shadow-sm self-start lg:self-auto">
-            <a href="mailto:vyshu2k07@gmail.com" class="font-mono text-xs sm:text-sm font-medium text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent dark:hover:text-purple-300 transition-colors">
+          <div class="contact-email-pill inline-flex items-center gap-2 rounded-full pl-4 pr-2 py-2 shadow-sm self-start lg:self-auto">
+            <a href="mailto:vyshu2k07@gmail.com" class="font-mono text-xs sm:text-sm font-medium text-ink hover:text-pastel-lavenderAccent transition-colors">
               vyshu2k07@gmail.com
             </a>
-            <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-pastel-lavenderBg dark:bg-purple-900/50 text-pastel-lavenderAccent dark:text-purple-200 hover:brightness-95 transition">
+            <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-pastel-lavenderBg text-pastel-lavenderAccent hover:brightness-95 transition">
               Copy
             </button>
           </div>
         </div>
 
         <!-- 5 Platform Links -->
-        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div class="contact-link-grid mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
           <!-- Email -->
-          <a href="mailto:vyshu2k07@gmail.com" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-pastel-roseBg dark:bg-rose-950/60 text-pastel-roseAccent dark:text-rose-300 flex items-center justify-center shrink-0">
+          <a href="mailto:vyshu2k07@gmail.com" class="contact-link-card editorial-card rounded-2xl bg-white border border-borderLight p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-roseBg text-pastel-roseAccent flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             </div>
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-roseAccent transition-colors">Email</p>
-              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">vyshu2k07@gmail.com</p>
+              <p class="text-xs font-semibold text-ink group-hover:text-pastel-roseAccent transition-colors">Email</p>
+              <p class="text-[11px] font-mono text-muted truncate">vyshu2k07@gmail.com</p>
             </div>
           </a>
 
           <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/sri-vaishnavi-g" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-pastel-skyBg dark:bg-sky-950/60 text-pastel-skyAccent dark:text-sky-300 flex items-center justify-center shrink-0">
+          <a href="https://www.linkedin.com/in/sri-vaishnavi-g" target="_blank" rel="noopener noreferrer" class="contact-link-card editorial-card rounded-2xl bg-white border border-borderLight p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-skyBg text-pastel-skyAccent flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </div>
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-skyAccent transition-colors">LinkedIn</p>
-              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">in/sri-vaishnavi-g</p>
+              <p class="text-xs font-semibold text-ink group-hover:text-pastel-skyAccent transition-colors">LinkedIn</p>
+              <p class="text-[11px] font-mono text-muted truncate">in/sri-vaishnavi-g</p>
             </div>
           </a>
 
           <!-- GitHub -->
-          <a href="https://github.com/Sri-Vaishnavi-G" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-pastel-lavenderBg dark:bg-purple-950/60 text-pastel-lavenderAccent dark:text-purple-300 flex items-center justify-center shrink-0">
+          <a href="https://github.com/Sri-Vaishnavi-G" target="_blank" rel="noopener noreferrer" class="contact-link-card editorial-card rounded-2xl bg-white border border-borderLight p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-lavenderBg text-pastel-lavenderAccent flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
             </div>
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-lavenderAccent transition-colors">GitHub</p>
-              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">Sri-Vaishnavi-G</p>
+              <p class="text-xs font-semibold text-ink group-hover:text-pastel-lavenderAccent transition-colors">GitHub</p>
+              <p class="text-[11px] font-mono text-muted truncate">Sri-Vaishnavi-G</p>
             </div>
           </a>
 
           <!-- ORCID -->
-          <a href="https://orcid.org/0009-0007-4527-4100" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-pastel-mintBg dark:bg-teal-950/60 text-pastel-mintAccent dark:text-teal-300 flex items-center justify-center shrink-0">
+          <a href="https://orcid.org/0009-0007-4527-4100" target="_blank" rel="noopener noreferrer" class="contact-link-card editorial-card rounded-2xl bg-white border border-borderLight p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-mintBg text-pastel-mintAccent flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8.6 16.5H7.2V9.8h1.4v6.7zm-.7-7.6c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm8.4 4.3c0 2.1-1.4 3.3-3.6 3.3h-2.5V9.8h2.5c2.2 0 3.6 1.2 3.6 3.4zm-1.5 0c0-1.4-.8-2.1-2.2-2.1h-1v4.2h1c1.4 0 2.2-.7 2.2-2.1z"/></svg>
             </div>
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-mintAccent transition-colors">ORCID</p>
-              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">Research Profile</p>
+              <p class="text-xs font-semibold text-ink group-hover:text-pastel-mintAccent transition-colors">ORCID</p>
+              <p class="text-[11px] font-mono text-muted truncate">Research Profile</p>
             </div>
           </a>
 
           <!-- Hugging Face -->
-          <a href="https://huggingface.co/vyshu2k07" target="_blank" rel="noopener noreferrer" class="editorial-card rounded-2xl bg-white dark:bg-darkCanvas/70 border border-borderLight dark:border-darkBorder p-3.5 flex items-center gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-pastel-peachBg dark:bg-amber-950/60 text-pastel-peachAccent dark:text-amber-300 flex items-center justify-center shrink-0">
+          <a href="https://huggingface.co/vyshu2k07" target="_blank" rel="noopener noreferrer" class="contact-link-card editorial-card rounded-2xl bg-white border border-borderLight p-3.5 flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-pastel-peachBg text-pastel-peachAccent flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path stroke-linecap="round" d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/></svg>
             </div>
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-ink dark:text-white group-hover:text-pastel-peachAccent transition-colors">Hugging Face</p>
-              <p class="text-[11px] font-mono text-muted dark:text-slate-400 truncate">vyshu2k07</p>
+              <p class="text-xs font-semibold text-ink group-hover:text-pastel-peachAccent transition-colors">Hugging Face</p>
+              <p class="text-[11px] font-mono text-muted truncate">vyshu2k07</p>
             </div>
           </a>
         </div>
@@ -1100,49 +2060,48 @@
   </main>
 
   <!-- Minimal Footer -->
-  <footer class="widescreen-wrap py-6 border-t border-borderLight dark:border-darkBorder flex items-center justify-between text-xs text-muted dark:text-slate-500">
+  <footer class="widescreen-wrap py-6 border-t border-borderLight flex items-center justify-between text-xs text-muted ">
     <p>&copy; 2026 Gottumukkala Sri Vaishnavi</p>
-    <a href="#hero" class="hover:text-ink dark:hover:text-slate-200 transition-colors">Back to top &uarr;</a>
+    <a href="#hero" class="hover:text-ink transition-colors">Back to top &uarr;</a>
   </footer>
 
   <!-- =========================================================
        PROJECT CASE STUDY MODAL
        ========================================================= -->
   <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-canvas dark:bg-darkCard border border-borderLight dark:border-darkBorder shadow-2xl p-6 sm:p-8 relative">
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-borderLight dark:border-darkBorder">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-canvas border border-borderLight shadow-2xl p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-borderLight ">
         <div>
-          <span id="modal-num" class="font-mono text-xs font-semibold text-pastel-lavenderAccent dark:text-purple-300">[01]</span>
-          <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink dark:text-white mt-1">Project Title</h3>
+          <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">Project Title</h3>
         </div>
-        <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-white dark:bg-darkCanvas border border-borderLight dark:border-darkBorder flex items-center justify-center text-muted hover:text-ink dark:hover:text-white transition-colors shrink-0">
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-white border border-borderLight flex items-center justify-center text-muted hover:text-ink transition-colors shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="space-y-5 mt-5 text-sm leading-relaxed text-muted dark:text-slate-300">
+      <div class="space-y-5 mt-5 text-sm leading-relaxed text-muted ">
         <div>
-          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-white font-semibold mb-1.5">Problem</h4>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink font-semibold mb-1.5">Problem</h4>
           <p id="modal-problem"></p>
         </div>
 
         <div>
-          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-white font-semibold mb-2">Architecture &amp; Hardware</h4>
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink font-semibold mb-2">Architecture &amp; Hardware</h4>
           <div id="modal-stack" class="flex flex-wrap gap-1.5 mb-2.5"></div>
           <p id="modal-architecture"></p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-white dark:bg-darkCanvas border border-borderLight dark:border-darkBorder">
-          <h4 class="font-mono text-[11px] uppercase tracking-wider text-pastel-mintAccent dark:text-teal-300 font-semibold mb-1">Outcome</h4>
-          <p id="modal-outcome" class="text-ink dark:text-slate-200"></p>
+        <div class="p-4 rounded-2xl bg-white border border-borderLight ">
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-pastel-mintAccent font-semibold mb-1">Outcome</h4>
+          <p id="modal-outcome" class="text-ink "></p>
         </div>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-borderLight dark:border-darkBorder flex flex-wrap items-center justify-between gap-3">
-        <a href="https://github.com/Sri-Vaishnavi-G" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-ink dark:text-slate-200 hover:text-pastel-lavenderAccent transition-colors">
+      <div class="mt-6 pt-4 border-t border-borderLight flex flex-wrap items-center justify-between gap-3">
+        <a href="https://github.com/Sri-Vaishnavi-G" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-ink hover:text-pastel-lavenderAccent transition-colors">
           View Repositories on GitHub &rarr;
         </a>
-        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pastel-peachBg dark:bg-amber-900/40 text-pastel-peachAccent dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:brightness-95 transition">
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pastel-peachBg text-pastel-peachAccent border border-amber-200 hover:brightness-95 transition">
           Live App &#8599;
         </a>
       </div>
@@ -1150,7 +2109,7 @@
   </div>
 
   <!-- Copy Toast Notification -->
-  <div id="copy-toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-ink dark:bg-white text-canvas dark:text-ink text-xs font-medium shadow-lg opacity-0 translate-y-3 pointer-events-none">
+  <div id="copy-toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-ink text-canvas text-xs font-medium shadow-lg opacity-0 translate-y-3 pointer-events-none">
     Copied!
   </div>
 
@@ -1164,7 +2123,6 @@
       /* 1. Project Case Study Data (Exact Order 01 -> 07) */
       const PROJECTS = [
         {
-          num: '[01]',
           title: 'AHEAD — Acoustic Hyper-Localization Engine & Alert Detection',
           problem: 'Locating impulsive acoustic events accurately in noisy environments and dispatching actionable coordinates in real time without manual monitoring.',
           stack: ['MATLAB DSP', 'FFT / 3-Sigma Gate', 'Cross-Correlation TDOA', 'MQTT / HTTP', 'Node-RED', 'ntfy'],
@@ -1173,7 +2131,6 @@
           liveUrl: ''
         },
         {
-          num: '[02]',
           title: 'Fault Detection and Statistical Classification of IV Signal Analysis in Solar PV Array',
           problem: 'Detecting and classifying electrical faults in photovoltaic arrays from I-V and P-V signal curve distortions under varying irradiance and operating conditions.',
           stack: ['Python', 'Random Forest', 'Google Colab', 'Gradio', 'Hugging Face'],
@@ -1182,7 +2139,6 @@
           liveUrl: 'https://huggingface.co/spaces/vyshu2k07/PV-Fault-Detector'
         },
         {
-          num: '[03]',
           title: 'Computer Vision — ASL Recognition & Eye-Blink Controller',
           problem: 'Creating accessible, touch-free human-computer and IoT control interfaces using standard monocular webcams without dedicated depth sensors.',
           stack: ['Python', 'OpenCV', 'MediaPipe', 'ESP32', 'HTTP'],
@@ -1191,7 +2147,6 @@
           liveUrl: ''
         },
         {
-          num: '[04]',
           title: 'IoT Coal Mine Safety Monitoring System',
           problem: 'Monitoring hazardous gas buildup, ambient temperature spikes, and environmental anomalies in confined underground spaces before conditions become critical.',
           stack: ['Microcontroller / ESP', 'Gas & Env Sensors', 'IoT Telemetry', 'Alerting'],
@@ -1200,7 +2155,6 @@
           liveUrl: ''
         },
         {
-          num: '[05]',
           title: 'Li-Fi Optical Communication (PC to LCD)',
           problem: 'Transmitting serial text data wirelessly across free space using visible light modulation rather than radio-frequency modules.',
           stack: ['Arduino Uno', 'IRF540 MOSFET', '3W LED', '5V Solar Panel', 'LM358', '16x2 I2C LCD'],
@@ -1209,7 +2163,6 @@
           liveUrl: ''
         },
         {
-          num: '[06]',
           title: 'AI-Enabled Sign-Language-to-Speech Smart Glove',
           problem: 'Translating physical hand gestures into natural spoken audio using a self-contained wearable hardware prototype.',
           stack: ['Raspberry Pi 4B', 'MCP3208 12-bit ADC', 'ICM-20948 9-DOF IMU', '5x Flex Sensors', 'Gemini API'],
@@ -1218,7 +2171,6 @@
           liveUrl: ''
         },
         {
-          num: '[07]',
           title: '2D Writing Machine',
           problem: 'Automating precision text writing and geometric path plotting on paper using coordinated dual-axis electromechanical motion.',
           stack: ['Microcontroller', 'Stepper / Servo Kinematics', 'XY Gantry', 'Embedded C'],
@@ -1228,20 +2180,9 @@
         }
       ];
 
-      /* 2. Quiet Light / Dark Theme Toggle (Defaults to Canva-Pastel Light) */
-      const themeBtn = document.getElementById('theme-toggle');
-      const htmlEl = document.documentElement;
-
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          htmlEl.classList.toggle('dark');
-        });
-      }
-
-      /* 3. Case Study Modal Logic */
+      /* 2. Case Study Modal Logic */
       const modal = document.getElementById('case-modal');
       const closeModalBtn = document.getElementById('close-modal-btn');
-      const modalNum = document.getElementById('modal-num');
       const modalTitle = document.getElementById('modal-title');
       const modalProblem = document.getElementById('modal-problem');
       const modalStack = document.getElementById('modal-stack');
@@ -1253,7 +2194,6 @@
         const item = PROJECTS[index];
         if (!item) return;
 
-        modalNum.textContent = item.num;
         modalTitle.textContent = item.title;
         modalProblem.textContent = item.problem;
         modalArchitecture.textContent = item.architecture;
@@ -1383,5 +2323,58 @@
       }
     })();
   </script>
+
+  <script id="tech-stack-category-filter">
+    (function () {
+      'use strict';
+      var filterButtons = document.querySelectorAll('[data-tech-filter]');
+      var techCards = document.querySelectorAll('[data-tech-category]');
+      var emptyState = document.getElementById('tech-empty-state');
+      if (!filterButtons.length || !techCards.length) return;
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var selected = button.getAttribute('data-tech-filter');
+          filterButtons.forEach(function (item) {
+            var active = item === button;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          var visibleCount = 0;
+          techCards.forEach(function (card) {
+            var show = selected === 'all' || card.getAttribute('data-tech-category') === selected;
+            card.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+          if (emptyState) emptyState.hidden = visibleCount > 0;
+        });
+      });
+    })();
+  </script>
+
+
+  <script id="soft-mint-cursor-follow">
+    (function () {
+      'use strict';
+      var glow = document.getElementById('cursor-mint-glow');
+      if (!glow || !window.matchMedia('(pointer: fine)').matches ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      window.addEventListener('pointermove', function (event) {
+        if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+        glow.style.transform = 'translate3d(' + event.clientX + 'px, ' + event.clientY + 'px, 0) translate(-50%, -50%)';
+        glow.classList.add('is-visible');
+      }, { passive: true });
+
+      document.documentElement.addEventListener('pointerleave', function () {
+        glow.classList.remove('is-visible');
+      });
+      window.addEventListener('blur', function () {
+        glow.classList.remove('is-visible');
+      });
+    })();
+  </script>
+
 </body>
 </html>
